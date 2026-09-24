@@ -1,0 +1,51 @@
+:root {
+  --bg: #fafaf9;
+  --text: #1c1917;
+  --muted: #78716c;
+
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.logo {
+  font-weight: 700;
+}
+
+.nav a {
+  margin-left: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: var(--text);
+}
+
+.main {
+  flex: 1;
+  padding: 1rem;
+}
+
+.footer {
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
