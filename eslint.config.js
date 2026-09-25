@@ -4,6 +4,7 @@ import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended"
 import { reactRefresh } from "eslint-plugin-react-refresh";
 import sort from "eslint-plugin-sort";
 import tseslint from "typescript-eslint";
+import * as reactHooks from "typescript-eslint";
 
 export default defineConfig({
   extends: [
@@ -13,6 +14,7 @@ export default defineConfig({
     tseslint.configs.stylisticTypeChecked,
     reactRefresh.configs.recommended(),
     eslintPluginPrettierRecommended,
+    reactHooks.configs.recommended
   ],
   files: ["**/*.ts", "**/*.tsx"],
   languageOptions: {
