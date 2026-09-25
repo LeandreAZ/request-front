@@ -5,16 +5,16 @@ import HomePage from "./pages/HomePage";
 import HuntsPage from "./pages/HuntsPage";
 
 export default function App() {
-    return (
-        <>
-            <Header />
-            <main className="main">
-                <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/hunts" element={<HuntsPage />} />
-                </Routes>
-            </main>
-            <Footer />
-        </>
-    );
+  return (
+    <>
+      <Header />
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/hunts" element={<HuntsPage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
 }
