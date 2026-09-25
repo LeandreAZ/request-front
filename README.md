@@ -1,4 +1,4 @@
-# SAÉ 5.REAL.01-Front - Développement avancé
+# SAÉ 5.REAL.01-Front - Advanced Development
 
 ## Installation
 
@@ -8,38 +8,40 @@ cd sae5-01-front
 npm install
 ```
 
-## Démarrage
+## Running
 
 ```bash
 npm run dev
 ```
 
-L'application est accessible sur http://localhost:5173.
+The application is available at http://localhost:5173.
 
-## Commandes
-### Vous pouvez utiliser ces différentes commandes qui permettent une qualité de code cohérente au projet.
+## Commands
+
+### You can use these different commands to maintain consistent code quality across the project.
+
 ```bash
 npm run lint
 ```
 
-Vérifie le code avec ESLint (formatage Prettier compris).
+Checks the code with ESLint (including Prettier formatting).
 
 ```bash
 npm run format:check
 ```
 
-Vérifie les fichiers CSS avec Stylelint.
+Checks CSS files with Stylelint.
 
-## Correction du code
+## Code Fixing
 
 ```bash
 npm run lint:fix
 ```
 
-Corrige automatiquement ce qu'ESLint peut corriger.
+Automatically fixes what ESLint can fix.
 
 ```bash
 npm run format
 ```
 
-Formate tous les fichiers avec Prettier.
+Formats all files with Prettier.
