@@ -14,7 +14,7 @@ export default defineConfig({
     tseslint.configs.stylisticTypeChecked,
     reactRefresh.configs.recommended(),
     eslintPluginPrettierRecommended,
-    reactHooks.configs.recommended
+    reactHooks.configs.recommended,
   ],
   files: ["**/*.ts", "**/*.tsx"],
   languageOptions: {

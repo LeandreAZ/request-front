@@ -1,4 +1,4 @@
 /** @type {import('stylelint').Config} */
 export default {
-    extends: ['stylelint-config-clean-order'],
-}
+  extends: ["stylelint-config-clean-order"],
+};
