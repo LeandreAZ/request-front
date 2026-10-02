@@ -1,8 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import LoginPage from "./pages/LoginPage";
+import HomePage from "./pages/HomePage";
 import HuntsPage from "./pages/HuntsPage";
+import LoginPage from "./pages/LoginPage";
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Header />
       <main className="main">
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/hunts" element={<HuntsPage />} />
         </Routes>
