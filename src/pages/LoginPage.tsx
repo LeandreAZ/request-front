@@ -1,24 +1,78 @@
-import { useState, type FormEvent } from "react";
+import { type SyntheticEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/useAuth";
 
 export default function LoginPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      await login(email, password);
+    } catch (caught) {
+      setError(
+        caught instanceof TypeError
+          ? "Impossible de joindre le serveur. Réessayez plus tard."
+          : "Adresse e-mail ou mot de passe incorrect.",
+      );
+      return;
+    } finally {
+      setIsLoading(false);
+    }
+
+    await navigate("/");
   }
 
   return (
     <section className="auth-page">
       <h1>Connexion</h1>
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form
+        className="auth-form"
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
+      >
+        {error && (
+          <p className="auth-form__error" role="alert">
+            {error}
+          </p>
+        )}
+
         <label htmlFor="email">Adresse e-mail</label>
-        <input id="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
+        <input
+          id="email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+          }}
+        />
 
         <label htmlFor="password">Mot de passe</label>
-        <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+        <input
+          id="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(event) => {
+            setPassword(event.target.value);
+          }}
+        />
 
-        <button type="submit">Se connecter</button>
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? "Connexion…" : "Se connecter"}
+        </button>
       </form>
     </section>
   );
