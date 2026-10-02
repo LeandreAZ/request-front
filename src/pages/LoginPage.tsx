@@ -1,10 +1,13 @@
 import { type SyntheticEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
+
+const REGISTERED_NOTICE = "Compte créé, vous pouvez vous connecter";
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +39,13 @@ export default function LoginPage() {
   return (
     <section className="auth-page">
       <h1>Connexion</h1>
+
+      {searchParams.get("created") === "1" && (
+        <p className="auth-form__notice" role="status">
+          {REGISTERED_NOTICE}
+        </p>
+      )}
+
       <form className="auth-form" onSubmit={handleSubmitEvent}>
         {error && (
           <p className="auth-form__error" role="alert">
@@ -71,6 +81,10 @@ export default function LoginPage() {
           {isLoading ? "Connexion…" : "Se connecter"}
         </button>
       </form>
+
+      <p className="auth-page__switch">
+        Pas encore de compte ? <Link to="/register">Créer un compte</Link>
+      </p>
     </section>
   );
 }
