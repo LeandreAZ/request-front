@@ -18,11 +18,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
     } catch (caught) {
-      setError(
-        caught instanceof TypeError
-          ? "Impossible de joindre le serveur. Réessayez plus tard."
-          : "Adresse e-mail ou mot de passe incorrect.",
-      );
+      setError(caught instanceof TypeError ? "Impossible de joindre le serveur. Réessayez plus tard." : "Adresse e-mail ou mot de passe incorrect.");
       return;
     } finally {
       setIsLoading(false);
@@ -31,15 +27,16 @@ export default function LoginPage() {
     await navigate("/");
   }
 
+  function handleSubmitEvent(event: SyntheticEvent<HTMLFormElement>) {
+    handleSubmit(event).catch(() => {
+      setError("Une erreur inattendue est survenue.");
+    });
+  }
+
   return (
     <section className="auth-page">
       <h1>Connexion</h1>
-      <form
-        className="auth-form"
-        onSubmit={(event) => {
-          void handleSubmit(event);
-        }}
-      >
+      <form className="auth-form" onSubmit={handleSubmitEvent}>
         {error && (
           <p className="auth-form__error" role="alert">
             {error}
