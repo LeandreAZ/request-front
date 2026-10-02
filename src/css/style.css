@@ -4,6 +4,7 @@
   --muted: #78716c;
   --border: #d6d3d1;
   --error: #b91c1c;
+  --success: #15803d;
 
   font-family: system-ui, sans-serif;
   color: var(--text);
@@ -101,4 +102,28 @@
   border: 1px solid var(--error);
   border-radius: 0.25rem;
   color: var(--error);
+}
+
+.auth-form input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.auth-form__field-error {
+  font-size: 0.875rem;
+  color: var(--error);
+}
+
+.auth-form__notice {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--success);
+  border-radius: 0.25rem;
+
+  color: var(--success);
+}
+
+.auth-page__switch {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
