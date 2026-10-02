@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { decodeToken, isExpired, type TokenPayload } from "./decodeToken";
 
@@ -23,9 +23,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const response = await fetch(`${API_URL}/api/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
     });
     if (!response.ok) {
       throw new Error("Identifiants invalides");
@@ -42,7 +42,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setPayload(null);
   }, []);
 
-  const value = useMemo(() => ({ isAuthenticated: payload !== null, payload, login, logout }), [payload, login, logout]);
+  const authenticatedFetch = useCallback(
+    async (path: string, init: RequestInit = {}) => {
+      if (tokenRef.current === null) {
+        return new Response(null, { status: 401 });
+      }
+      const headers = new Headers(init.headers);
+      headers.set("Authorization", `Bearer ${tokenRef.current}`);
+      const response = await fetch(`${API_URL}${path}`, { ...init, headers });
+      if (response.status === 401) {
+        logout();
+      }
+      return response;
+    },
+    [logout],
+  );
 
+  const value = useMemo(
+    () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload }),
+    [payload, login, logout, authenticatedFetch],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
