@@ -127,3 +127,37 @@
   font-size: 0.875rem;
   color: var(--muted);
 }
+
+.session {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.session a {
+  color: var(--text);
+}
+
+.session__name {
+  font-weight: 600;
+}
+
+.session__logout {
+  cursor: pointer;
+
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+
+  font: inherit;
+  color: var(--text);
+
+  background: transparent;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
