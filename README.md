@@ -47,3 +47,32 @@ npm run format
 ```
 
 Formats all files with Prettier.
+
+## Code quality
+
+Checks run automatically on every commit, as GrumPHP does on the back-end. They are installed by `npm install`, with no extra step.
+
+Before each commit, on the staged files only:
+
+| Files                                  | Check                    |
+| -------------------------------------- | ------------------------ |
+| `.ts`, `.tsx`                          | ESLint, then Prettier    |
+| `.css`                                 | Stylelint, then Prettier |
+| `.js`, `.mjs`, `.json`, `.md`, `.html` | Prettier                 |
+
+What can be fixed automatically is fixed and added to the commit. Any other error cancels the commit: fix it, then commit again.
+
+The commit message must follow Conventional Commits, with a subject of 150 characters at most:
+
+```bash
+git commit -m "feat(login): add the login page"
+```
+
+A message such as `update` is rejected.
+
+To check the whole project by hand:
+
+```bash
+npm run lint
+npm run format:check
+```
