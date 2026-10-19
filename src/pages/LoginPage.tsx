@@ -11,6 +11,14 @@ function loginErrorMessage(caught: unknown): string {
   return "Le serveur rencontre un problème. Réessayez plus tard.";
 }
 
+// Only internal paths are accepted, so the link cannot send the player to another site.
+function safeRedirect(target: string | null): string {
+  if (target === null || !target.startsWith("/") || target.startsWith("//") || target.startsWith("/\\")) {
+    return "/";
+  }
+  return target;
+}
+
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -34,7 +42,7 @@ export default function LoginPage() {
       setIsLoading(false);
     }
 
-    await navigate("/");
+    await navigate(safeRedirect(searchParams.get("redirect")), { replace: true });
   }
 
   function handleSubmitEvent(event: SyntheticEvent<HTMLFormElement>) {
