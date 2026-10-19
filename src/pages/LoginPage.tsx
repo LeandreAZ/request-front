@@ -1,8 +1,15 @@
 import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { InvalidCredentialsError } from "../auth/AuthContext";
 import { useAuth } from "../auth/useAuth";
 
 const REGISTERED_NOTICE = "Compte créé, vous pouvez vous connecter";
+
+function loginErrorMessage(caught: unknown): string {
+  if (caught instanceof InvalidCredentialsError) return "Adresse e-mail ou mot de passe incorrect.";
+  if (caught instanceof TypeError) return "Impossible de joindre le serveur. Réessayez plus tard.";
+  return "Le serveur rencontre un problème. Réessayez plus tard.";
+}
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -21,7 +28,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
     } catch (caught) {
-      setError(caught instanceof TypeError ? "Impossible de joindre le serveur. Réessayez plus tard." : "Adresse e-mail ou mot de passe incorrect.");
+      setError(loginErrorMessage(caught));
       return;
     } finally {
       setIsLoading(false);
