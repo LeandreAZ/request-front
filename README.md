@@ -16,6 +16,8 @@ npm run dev
 
 The application is available at http://localhost:5173.
 
+The front-end needs the API from the [back-end repository](https://example.invalid) running at the address set in `VITE_API_URL` (`.env`, by default https://127.0.0.1:8000). Follow its README to start it, then open https://127.0.0.1:8000 once in the browser to accept the local certificate.
+
 ## Commands
 
 ### You can use these different commands to maintain consistent code quality across the project.
