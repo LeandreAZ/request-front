@@ -9,4 +9,7 @@ export interface AuthContextValue {
   authenticatedFetch: (path: string, init?: RequestInit) => Promise<Response>;
 }
 
+// Thrown only when the server refuses the credentials, so a server failure is not reported as a wrong password.
+export class InvalidCredentialsError extends Error {}
+
 export const AuthContext = createContext<AuthContextValue | null>(null);

@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
-import { AuthContext } from "./AuthContext";
+import { AuthContext, InvalidCredentialsError } from "./AuthContext";
 import { decodeToken, isExpired, type TokenPayload } from "./decodeToken";
 
 const STORAGE_KEY = "request_token";
@@ -27,8 +27,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       headers: { "Content-Type": "application/json" },
       method: "POST",
     });
+    if (response.status === 401) {
+      throw new InvalidCredentialsError("Identifiants invalides");
+    }
     if (!response.ok) {
-      throw new Error("Identifiants invalides");
+      throw new Error(`Erreur serveur (${String(response.status)})`);
     }
     const { token } = (await response.json()) as { token: string };
     tokenRef.current = token;
