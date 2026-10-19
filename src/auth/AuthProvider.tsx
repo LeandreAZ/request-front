@@ -1,5 +1,5 @@
-import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
-import { AuthContext, InvalidCredentialsError } from "./AuthContext";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AuthContext, type CurrentUser, InvalidCredentialsError } from "./AuthContext";
 import { decodeToken, isExpired, type TokenPayload } from "./decodeToken";
 
 const STORAGE_KEY = "request_token";
@@ -20,6 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [initialToken] = useState(readStoredToken);
   const tokenRef = useRef<string | null>(initialToken);
   const [payload, setPayload] = useState<TokenPayload | null>(initialToken ? decodeToken(initialToken) : null);
+  const [user, setUser] = useState<CurrentUser | null>(null);
 
   const login = useCallback(async (email: string, password: string) => {
     const response = await fetch(`${API_URL}/api/login`, {
@@ -43,6 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     tokenRef.current = null;
     localStorage.removeItem(STORAGE_KEY);
     setPayload(null);
+    setUser(null);
   }, []);
 
   const authenticatedFetch = useCallback(
@@ -61,9 +63,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [logout],
   );
 
+  useEffect(() => {
+    let isCurrent = true;
+    if (payload !== null) {
+      authenticatedFetch("/api/me")
+        .then(async (response) => (response.ok ? ((await response.json()) as CurrentUser) : null))
+        .then((me) => {
+          if (isCurrent) setUser(me);
+        })
+        .catch(() => {
+          if (isCurrent) setUser(null);
+        });
+    }
+    return () => {
+      isCurrent = false;
+    };
+  }, [payload, authenticatedFetch]);
+
   const value = useMemo(
-    () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload }),
-    [payload, login, logout, authenticatedFetch],
+    () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload, user }),
+    [payload, user, login, logout, authenticatedFetch],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
