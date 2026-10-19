@@ -7,8 +7,8 @@ export interface TokenPayload {
 
 export function decodeToken(token: string): TokenPayload | null {
   try {
-    const part = token.split(".")[1];
-    const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    const [, part] = token.split(".");
+    const base64 = part.replace(/-/gu, "+").replace(/_/gu, "/");
     return JSON.parse(atob(base64)) as TokenPayload;
   } catch {
     return null;
