@@ -1,5 +1,6 @@
 import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -147,51 +148,53 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="auth-page">
-      <h1>Créer un compte</h1>
-      <form className="auth-form" onSubmit={handleSubmitEvent}>
-        {errors.form !== null && (
-          <p className="auth-form__error" role="alert">
-            {errors.form}
-          </p>
-        )}
+    <>
+      <PageBanner breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Créer un compte" }]} caption="Compte" title="Créer un compte" />
+      <section className="page auth-page">
+        <form className="auth-form" onSubmit={handleSubmitEvent}>
+          {errors.form !== null && (
+            <p className="auth-form__error" role="alert">
+              {errors.form}
+            </p>
+          )}
 
-        <TextField
-          autoComplete="given-name"
-          error={errors.fields.firstName}
-          label="Prénom"
-          name="firstName"
-          onChange={handleFieldChange}
-          value={form.firstName}
-        />
-        <TextField autoComplete="family-name" error={errors.fields.lastName} label="Nom" name="lastName" onChange={handleFieldChange} value={form.lastName} />
-        <TextField
-          autoComplete="email"
-          error={errors.fields.email}
-          label="Adresse e-mail"
-          name="email"
-          onChange={handleFieldChange}
-          type="email"
-          value={form.email}
-        />
-        <TextField
-          autoComplete="new-password"
-          error={errors.fields.plainPassword}
-          label="Mot de passe (8 caractères minimum)"
-          name="plainPassword"
-          onChange={handleFieldChange}
-          type="password"
-          value={form.plainPassword}
-        />
+          <TextField
+            autoComplete="given-name"
+            error={errors.fields.firstName}
+            label="Prénom"
+            name="firstName"
+            onChange={handleFieldChange}
+            value={form.firstName}
+          />
+          <TextField autoComplete="family-name" error={errors.fields.lastName} label="Nom" name="lastName" onChange={handleFieldChange} value={form.lastName} />
+          <TextField
+            autoComplete="email"
+            error={errors.fields.email}
+            label="Adresse e-mail"
+            name="email"
+            onChange={handleFieldChange}
+            type="email"
+            value={form.email}
+          />
+          <TextField
+            autoComplete="new-password"
+            error={errors.fields.plainPassword}
+            label="Mot de passe (8 caractères minimum)"
+            name="plainPassword"
+            onChange={handleFieldChange}
+            type="password"
+            value={form.plainPassword}
+          />
 
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Création…" : "Créer mon compte"}
-        </button>
-      </form>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Création…" : "Créer mon compte"}
+          </button>
+        </form>
 
-      <p className="auth-page__switch">
-        Déjà un compte ? <Link to="/login">Se connecter</Link>
-      </p>
-    </section>
+        <p className="auth-page__switch">
+          Déjà un compte ? <Link to="/login">Se connecter</Link>
+        </p>
+      </section>
+    </>
   );
 }

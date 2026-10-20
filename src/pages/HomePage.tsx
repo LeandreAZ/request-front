@@ -1,7 +1,9 @@
+import PageBanner from "../components/PageBanner";
+
 export default function HomePage() {
   return (
-    <section>
-      <h1>Bienvenue sur Re'Quest</h1>
-    </section>
+    <PageBanner breadcrumb={[{ label: "Accueil" }]} caption="Re'Quest" title="Bienvenue sur Re'Quest">
+      <p>Explore ton campus, traque l'énigme, décroche le trésor.</p>
+    </PageBanner>
   );
 }
