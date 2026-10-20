@@ -1,5 +1,5 @@
 import { type SyntheticEvent, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { InvalidCredentialsError } from "../auth/AuthContext";
 import { useAuth } from "../auth/useAuth";
 
@@ -11,17 +11,8 @@ function loginErrorMessage(caught: unknown): string {
   return "Le serveur rencontre un problème. Réessayez plus tard.";
 }
 
-// Only internal paths are accepted, so the link cannot send the player to another site.
-function safeRedirect(target: string | null): string {
-  if (target === null || !target.startsWith("/") || target.startsWith("//") || target.startsWith("/\\")) {
-    return "/";
-  }
-  return target;
-}
-
 export default function LoginPage() {
   const { login } = useAuth();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,16 +24,13 @@ export default function LoginPage() {
     setError(null);
     setIsLoading(true);
 
+    // On success the guest-only route sends the player to the requested page.
     try {
       await login(email, password);
     } catch (caught) {
       setError(loginErrorMessage(caught));
-      return;
-    } finally {
       setIsLoading(false);
     }
-
-    await navigate(safeRedirect(searchParams.get("redirect")), { replace: true });
   }
 
   function handleSubmitEvent(event: SyntheticEvent<HTMLFormElement>) {
