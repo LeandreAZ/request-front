@@ -3,6 +3,7 @@ import type { TokenPayload } from "./decodeToken";
 
 export interface CurrentUser {
   firstName: string;
+  lastName: string;
 }
 
 export interface AuthContextValue {

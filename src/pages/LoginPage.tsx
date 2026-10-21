@@ -2,6 +2,7 @@ import { type SyntheticEvent, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { InvalidCredentialsError } from "../auth/AuthContext";
 import { useAuth } from "../auth/useAuth";
+import PageBanner from "../components/PageBanner";
 
 const REGISTERED_NOTICE = "Compte créé, vous pouvez vous connecter";
 
@@ -40,54 +41,55 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="auth-page">
-      <h1>Connexion</h1>
-
-      {searchParams.get("created") === "1" && (
-        <p className="auth-form__notice" role="status">
-          {REGISTERED_NOTICE}
-        </p>
-      )}
-
-      <form className="auth-form" onSubmit={handleSubmitEvent}>
-        {error && (
-          <p className="auth-form__error" role="alert">
-            {error}
+    <>
+      <PageBanner breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Connexion" }]} caption="Compte" title="Connexion" />
+      <section className="page auth-page">
+        {searchParams.get("created") === "1" && (
+          <p className="auth-form__notice" role="status">
+            {REGISTERED_NOTICE}
           </p>
         )}
 
-        <label htmlFor="email">Adresse e-mail</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-          }}
-        />
+        <form className="auth-form" onSubmit={handleSubmitEvent}>
+          {error && (
+            <p className="auth-form__error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <label htmlFor="password">Mot de passe</label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => {
-            setPassword(event.target.value);
-          }}
-        />
+          <label htmlFor="email">Adresse e-mail</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+            }}
+          />
 
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Connexion…" : "Se connecter"}
-        </button>
-      </form>
+          <label htmlFor="password">Mot de passe</label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => {
+              setPassword(event.target.value);
+            }}
+          />
 
-      <p className="auth-page__switch">
-        Pas encore de compte ? <Link to="/register">Créer un compte</Link>
-      </p>
-    </section>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Connexion…" : "Se connecter"}
+          </button>
+        </form>
+
+        <p className="auth-page__switch">
+          Pas encore de compte ? <Link to="/register">Créer un compte</Link>
+        </p>
+      </section>
+    </>
   );
 }
