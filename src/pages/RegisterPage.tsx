@@ -1,6 +1,9 @@
 import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { isStrongPassword } from "../auth/passwordRules";
 import PageBanner from "../components/PageBanner";
+import PasswordField from "../components/PasswordField";
+import PasswordRules from "../components/PasswordRules";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -35,6 +38,12 @@ const EMPTY_FORM: FormState = { email: "", firstName: "", lastName: "", plainPas
 const NO_FIELD_ERRORS: FieldErrors = { email: null, firstName: null, lastName: null, plainPassword: null };
 
 const NO_ERRORS: FormErrors = { fields: NO_FIELD_ERRORS, form: null };
+
+// The API checks the rules too, this only spares a round trip for an obvious mistake.
+const WEAK_PASSWORD_RESULT: SubmitResult = {
+  created: false,
+  errors: { fields: { ...NO_FIELD_ERRORS, plainPassword: "Le mot de passe ne respecte pas toutes les règles ci-dessous." }, form: null },
+};
 
 function isFieldName(path: string): path is FieldName {
   return (FIELD_NAMES as readonly string[]).includes(path);
@@ -124,10 +133,11 @@ export default function RegisterPage() {
 
   async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
+
     setErrors(NO_ERRORS);
     setIsLoading(true);
 
-    const result = await submitRegistration(form).catch(toFailure);
+    const result = isStrongPassword(form.plainPassword) ? await submitRegistration(form).catch(toFailure) : WEAK_PASSWORD_RESULT;
 
     setIsLoading(false);
     setErrors(result.errors);
@@ -176,15 +186,23 @@ export default function RegisterPage() {
             type="email"
             value={form.email}
           />
-          <TextField
+          <PasswordField
             autoComplete="new-password"
-            error={errors.fields.plainPassword}
-            label="Mot de passe (8 caractères minimum)"
-            name="plainPassword"
-            onChange={handleFieldChange}
-            type="password"
+            describedBy={errors.fields.plainPassword === null ? "password-rules" : "plainPassword-error password-rules"}
+            id="plainPassword"
+            invalid={errors.fields.plainPassword !== null}
+            label="Mot de passe"
+            onChange={(value) => {
+              handleFieldChange("plainPassword", value);
+            }}
             value={form.plainPassword}
           />
+          {errors.fields.plainPassword !== null && (
+            <p className="auth-form__field-error" id="plainPassword-error" role="alert">
+              {errors.fields.plainPassword}
+            </p>
+          )}
+          <PasswordRules id="password-rules" password={form.plainPassword} />
 
           <button type="submit" disabled={isLoading}>
             {isLoading ? "Création…" : "Créer mon compte"}
