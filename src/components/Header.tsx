@@ -81,12 +81,8 @@ export default function Header() {
           <NavLink to="/" end>
             Page d'accueil
           </NavLink>
-          <NavLink to="/how-it-works">Comment ça marche</NavLink>
-          <Dropdown label="Chasse" toggleClassName="dropdown__toggle">
-            <li>
-              <NavLink to="/hunts">Liste des chasses</NavLink>
-            </li>
-          </Dropdown>
+          <NavLink to="/how-it-works">Comment ça marche ?</NavLink>
+          <NavLink to="/hunts">Chasses</NavLink>
           <SessionMenu />
         </nav>
       </div>
