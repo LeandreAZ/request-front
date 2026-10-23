@@ -12,7 +12,10 @@
   --radius: 0.75rem;
   --content-width: 72rem;
 
-  font-family: "Sour Gummy", system-ui, sans-serif;
+  --font-title: "Potta One", system-ui, sans-serif;
+  --font-body: "Sour Gummy", system-ui, sans-serif;
+
+  font-family: var(--font-body);
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
@@ -35,8 +38,18 @@ a {
 
 h1,
 h2,
-.logo {
-  font-weight: 800;
+h3,
+h4,
+h5,
+h6,
+.logo,
+.home-hero__title,
+.home-steps__title,
+.home-step-card__title,
+.home-step-card__number,
+.riddle-preview__title {
+  font-family: var(--font-title);
+  font-weight: 400;
   line-height: 1.15;
 }
 
@@ -643,6 +656,7 @@ h2,
   cursor: not-allowed;
   border-color: var(--border);
 }
+
 /* Home Hero */
 .home-hero {
   position: relative;
@@ -928,7 +942,6 @@ h2,
   margin-bottom: 1rem;
 
   font-size: 3.4rem;
-  font-weight: 800;
   line-height: 1;
   color: var(--gold);
 }
@@ -949,6 +962,7 @@ h2,
   .home-hero__container {
     grid-template-columns: 1fr;
   }
+
   .home-steps__grid {
     grid-template-columns: 1fr;
   }
