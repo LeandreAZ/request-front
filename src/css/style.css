@@ -1028,3 +1028,83 @@ h6,
     justify-content: space-between;
   }
 }
+
+/* --- How It Works Steps --- */
+.how-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+
+  max-width: 56rem;
+  margin: 2rem auto 0;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+
+  padding: 0 1.5rem;
+
+  text-align: center;
+}
+
+.how-step__number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--bg);
+
+  background: var(--gold);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.how-step:nth-child(even) .how-step__number {
+  color: var(--text);
+  background: var(--wine);
+}
+
+.how-step__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  color: var(--text);
+}
+
+.how-step__description {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.how-steps__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+/* Disposition en zigzag sur grand écran */
+@media (width >= 48rem) {
+  .how-step {
+    flex-direction: row;
+    gap: 3.5rem;
+    align-items: flex-start;
+
+    padding: 0;
+
+    text-align: left;
+  }
+
+  .how-step:nth-child(even) {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+}
