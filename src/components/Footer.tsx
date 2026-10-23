@@ -38,8 +38,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <p>© 2026 Re'Quest, fait avec 🥂 à Reims</p>
-        <p>Projet universitaire, non affilié aux maisons de Champagne</p>
+        <p>© 2026 Re'Quest </p>
       </div>
     </footer>
   );
