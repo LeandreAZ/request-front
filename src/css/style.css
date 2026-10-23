@@ -421,6 +421,49 @@ h2,
   color: var(--success);
 }
 
+.password-field {
+  position: relative;
+  display: flex;
+}
+
+.password-field input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 5.5rem;
+}
+
+.auth-form .password-field__toggle {
+  cursor: pointer;
+
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  transform: translateY(-50%);
+
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+
+  background: var(--surface-raised);
+}
+
+.password-rules {
+  margin-top: 0.25rem;
+  padding: 0;
+
+  font-size: 0.8rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+.password-rules__item--met {
+  color: var(--success);
+}
+
 .auth-page__switch {
   margin-top: 1.5rem;
   font-size: 0.875rem;
