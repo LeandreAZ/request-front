@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { InvalidCredentialsError } from "../auth/AuthContext";
 import { useAuth } from "../auth/useAuth";
 import PageBanner from "../components/PageBanner";
+import PasswordField from "../components/PasswordField";
 
 const REGISTERED_NOTICE = "Compte créé, vous pouvez vous connecter";
 
@@ -69,17 +70,7 @@ export default function LoginPage() {
             }}
           />
 
-          <label htmlFor="password">Mot de passe</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(event) => {
-              setPassword(event.target.value);
-            }}
-          />
+          <PasswordField autoComplete="current-password" id="password" label="Mot de passe" onChange={setPassword} value={password} />
 
           <button type="submit" disabled={isLoading}>
             {isLoading ? "Connexion…" : "Se connecter"}
