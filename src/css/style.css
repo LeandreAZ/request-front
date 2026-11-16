@@ -657,129 +657,6 @@ h6,
   border-color: var(--border);
 }
 
-/* Confirmation page before starting a hunt */
-
-.hunt-start {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-
-.hunt-start__summary,
-.hunt-start__location,
-.hunt-start__ranking {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  align-items: flex-start;
-
-  width: 100%;
-  max-width: 40rem;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-
-  color: var(--muted);
-
-  background: var(--surface);
-}
-
-.hunt-start__summary h2,
-.hunt-start__location h2,
-.hunt-start__ranking h2 {
-  font-size: 1.2rem;
-  color: var(--text);
-}
-
-.hunt-start__location {
-  border-color: var(--gold);
-}
-
-.hunt-start__icon {
-  color: var(--gold);
-}
-
-.hunt-start__badge {
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: var(--bg);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-
-  background: var(--text);
-}
-
-.hunt-start__badge--easy {
-  background: #d9b45c;
-}
-
-.hunt-start__badge--medium {
-  color: var(--text);
-  background: var(--wine);
-}
-
-.hunt-start__badge--hard {
-  background: #a8841f;
-}
-
-.hunt-start__meta {
-  font-size: 0.85rem;
-}
-
-.hunt-start__code {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-
-  width: 100%;
-
-  font-size: 0.875rem;
-}
-
-.hunt-start__code input {
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-
-  font: inherit;
-  color: var(--text);
-
-  background: var(--surface-raised);
-}
-
-.hunt-start__error {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--error);
-  border-radius: 0.5rem;
-
-  color: var(--error);
-}
-
-.hunt-start__submit {
-  cursor: pointer;
-
-  width: 100%;
-  padding: 0.75rem 1.25rem;
-  border: 0;
-  border-radius: 999px;
-
-  font: inherit;
-  font-weight: 800;
-  color: var(--bg);
-
-  background: var(--gold);
-}
-
-.hunt-start__submit:disabled {
-  cursor: progress;
-  background: var(--muted);
-}
-
 /* Home Hero */
 .home-hero {
   position: relative;
@@ -1232,82 +1109,27 @@ h6,
   }
 }
 
-/* Hunt ranking */
+/* Profile page */
 
-.ranking {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 0.9rem;
-}
-
-.ranking th,
-.ranking td {
-  padding: 0.6rem 0.4rem;
-  text-align: left;
-}
-
-.ranking th {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.ranking th:nth-child(n + 3),
-.ranking td:nth-child(n + 3) {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.ranking__row {
-  border-top: 1px solid var(--border);
-}
-
-.ranking__rank {
-  width: 2.5rem;
-  font-family: var(--font-title);
-  text-align: center;
-}
-
-.ranking__player {
+.profile {
   display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.ranking__player .avatar {
-  flex-shrink: 0;
-}
-
-.ranking__row--podium {
+.profile-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
-.ranking__row--rank-1 .ranking__rank {
-  color: var(--gold);
+.profile-card > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
 }
 
-.ranking__row--rank-2 .ranking__rank {
-  color: #cfcfd8;
-}
-
-.ranking__row--rank-3 .ranking__rank {
-  color: #c98a5a;
-}
-
-.ranking__row--me {
-  font-weight: 800;
-  background: var(--wine);
-  box-shadow: inset 4px 0 0 var(--gold);
-}
-
-.ranking__me {
-  font-weight: 400;
-  color: var(--gold);
-}
-
-.ranking__message {
+.profile-card__message {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -1316,17 +1138,54 @@ h6,
   color: var(--muted);
 }
 
-.ranking__back {
-  margin-top: 2rem;
+.profile-identity {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
 }
 
-@media (width >= 40rem) {
-  .ranking {
-    font-size: 1rem;
-  }
+.profile-identity h2 {
+  font-size: 1.35rem;
+}
 
-  .ranking th,
-  .ranking td {
-    padding: 0.75rem 1rem;
-  }
+.profile-identity__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--bg);
+
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--gold), #b5604a);
+}
+
+.profile-identity__email,
+.profile-identity__since {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.profile-identity__since {
+  margin: 0.5rem 0;
+}
+
+.profile-identity__role {
+  display: inline-block;
+
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  background: var(--surface-raised);
 }
