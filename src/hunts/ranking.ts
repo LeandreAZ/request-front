@@ -1,0 +1,29 @@
+export interface RankingPlayer {
+  firstName: string;
+  id?: number;
+  lastName: string;
+}
+
+export interface RankingEntry {
+  malus: number;
+  player: RankingPlayer;
+  rank: number;
+  score: number;
+  time: number;
+}
+
+const SECONDS_PER_MINUTE = 60;
+const SECONDS_PER_HOUR = 3600;
+
+function pad(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+export function formatTime(totalSeconds: number): string {
+  const hours = Math.floor(totalSeconds / SECONDS_PER_HOUR);
+  const minutes = Math.floor((totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
+  const seconds = totalSeconds % SECONDS_PER_MINUTE;
+  if (hours > 0) return `${String(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+  if (minutes > 0) return `${String(minutes)}m ${pad(seconds)}s`;
+  return `${String(seconds)}s`;
+}
