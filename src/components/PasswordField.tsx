@@ -7,11 +7,23 @@ interface PasswordFieldProps {
   invalid?: boolean;
   label: string;
   onChange: (value: string) => void;
+  placeholder?: string;
+  required?: boolean;
   value: string;
 }
 
 // Password input with a button that shows or hides what the player is typing.
-export default function PasswordField({ autoComplete, describedBy, id, invalid = false, label, onChange, value }: PasswordFieldProps) {
+export default function PasswordField({
+  autoComplete,
+  describedBy,
+  id,
+  invalid = false,
+  label,
+  onChange,
+  placeholder,
+  required = true,
+  value,
+}: PasswordFieldProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
@@ -22,7 +34,8 @@ export default function PasswordField({ autoComplete, describedBy, id, invalid =
           id={id}
           type={isVisible ? "text" : "password"}
           autoComplete={autoComplete}
-          required
+          placeholder={placeholder}
+          required={required}
           value={value}
           aria-describedby={describedBy}
           aria-invalid={invalid}
