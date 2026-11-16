@@ -1,4 +1,5 @@
 import type { CurrentUser } from "../auth/AuthContext";
+import { isStrongPassword } from "../auth/passwordRules";
 
 const HTTP_UNPROCESSABLE_CONTENT = 422;
 
@@ -55,9 +56,19 @@ function readViolations(violations: Violation[]): SaveResult {
   return invalid(others.length === 0 ? null : others.join(" "), fields);
 }
 
+// mot de passe vide : on ne l'envoie pas, l'api garde l'actuel
+function requestBody(form: ProfileFormState): string {
+  const { email, firstName, lastName, plainPassword } = form;
+  return JSON.stringify(plainPassword === "" ? { email, firstName, lastName } : { email, firstName, lastName, plainPassword });
+}
+
 export async function saveProfile(authenticatedFetch: AuthenticatedFetch, form: ProfileFormState): Promise<SaveResult> {
+  if (form.plainPassword !== "" && !isStrongPassword(form.plainPassword)) {
+    return invalid(null, { plainPassword: "Le mot de passe ne respecte pas toutes les règles ci-dessous." });
+  }
+
   const response = await authenticatedFetch("/api/me", {
-    body: JSON.stringify(form),
+    body: requestBody(form),
     headers: { Accept: "application/ld+json", "Content-Type": "application/merge-patch+json" },
     method: "PATCH",
   });

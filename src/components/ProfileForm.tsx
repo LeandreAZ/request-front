@@ -1,7 +1,12 @@
 import type { CurrentUser } from "../auth/AuthContext";
 import { useProfileForm } from "../profile/useProfileForm";
 import PasswordField from "./PasswordField";
+import PasswordRules from "./PasswordRules";
 import TextField from "./TextField";
+
+function passwordDescription(hasError: boolean, hasRules: boolean): string {
+  return [hasError ? "plainPassword-error" : "", hasRules ? "password-rules" : ""].filter(Boolean).join(" ");
+}
 
 export default function ProfileForm({ user }: { user: CurrentUser }) {
   const { changeField, errors, form, isSaved, isSaving, submit } = useProfileForm(user);
@@ -63,7 +68,7 @@ export default function ProfileForm({ user }: { user: CurrentUser }) {
 
         <PasswordField
           autoComplete="new-password"
-          describedBy={passwordError === null ? "" : "plainPassword-error"}
+          describedBy={passwordDescription(passwordError !== null, form.plainPassword !== "")}
           id="plainPassword"
           invalid={passwordError !== null}
           label="Nouveau mot de passe"
@@ -79,6 +84,7 @@ export default function ProfileForm({ user }: { user: CurrentUser }) {
             {passwordError}
           </p>
         )}
+        {form.plainPassword !== "" && <PasswordRules id="password-rules" password={form.plainPassword} />}
 
         <button type="submit" disabled={isSaving}>
           {isSaving ? "Enregistrement…" : "Enregistrer les modifications"}
