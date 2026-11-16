@@ -3,13 +3,12 @@ import { useProfileForm } from "../profile/useProfileForm";
 import PasswordField from "./PasswordField";
 import PasswordRules from "./PasswordRules";
 import TextField from "./TextField";
-
 function passwordDescription(hasError: boolean, hasRules: boolean): string {
   return [hasError ? "plainPassword-error" : "", hasRules ? "password-rules" : ""].filter(Boolean).join(" ");
 }
 
 export default function ProfileForm({ user }: { user: CurrentUser }) {
-  const { changeField, errors, form, isSaved, isSaving, submit } = useProfileForm(user);
+  const { changeField, errors, form, isSaved, isSaving, isUnchanged, submit } = useProfileForm(user);
   const passwordError = errors.fields.plainPassword;
 
   return (
@@ -86,7 +85,7 @@ export default function ProfileForm({ user }: { user: CurrentUser }) {
         )}
         {form.plainPassword !== "" && <PasswordRules id="password-rules" password={form.plainPassword} />}
 
-        <button type="submit" disabled={isSaving}>
+        <button type="submit" disabled={isSaving || isUnchanged}>
           {isSaving ? "Enregistrement…" : "Enregistrer les modifications"}
         </button>
       </form>
