@@ -16,6 +16,7 @@ export interface AuthContextValue {
   user: CurrentUser | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  updateUser: (user: CurrentUser) => void;
   authenticatedFetch: (path: string, init?: RequestInit) => Promise<Response>;
 }
 
