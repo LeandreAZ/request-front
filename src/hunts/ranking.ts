@@ -14,6 +14,7 @@ export interface RankingEntry {
 
 const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = 3600;
+const PODIUM_SIZE = 3;
 
 function pad(value: number): string {
   return String(value).padStart(2, "0");
@@ -35,4 +36,8 @@ export function sortByTime(entries: RankingEntry[]): RankingEntry[] {
 
 export function playerInitials(player: RankingPlayer): string {
   return `${player.firstName.charAt(0)}${player.lastName.charAt(0)}`.toUpperCase();
+}
+
+export function isPodium(entry: RankingEntry): boolean {
+  return entry.rank <= PODIUM_SIZE;
 }
