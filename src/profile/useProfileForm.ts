@@ -5,13 +5,21 @@ import { formFromUser, NO_ERRORS, type ProfileErrors, type ProfileField, type Pr
 
 type Phase = "idle" | "saved" | "saving";
 
+// le jwt contient l'e-mail : après un changement on recharge la page pour forcer une reconnexion
+const EMAIL_CHANGED_PATH = `/login?email_changed=1&redirect=${encodeURIComponent("/profile")}`;
+
 export function useProfileForm(user: CurrentUser) {
-  const { authenticatedFetch, updateUser } = useAuth();
+  const { authenticatedFetch, logout, updateUser } = useAuth();
   const [form, setForm] = useState<ProfileFormState>(() => formFromUser(user));
   const [errors, setErrors] = useState<ProfileErrors>(NO_ERRORS);
   const [phase, setPhase] = useState<Phase>("idle");
 
   function applySaved(saved: CurrentUser) {
+    if (saved.email !== user.email) {
+      logout();
+      window.location.replace(EMAIL_CHANGED_PATH);
+      return;
+    }
     updateUser(saved);
     setForm(formFromUser(saved));
   }
