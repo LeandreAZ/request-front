@@ -2,7 +2,11 @@ import { createContext } from "react";
 import type { TokenPayload } from "./decodeToken";
 
 export interface CurrentUser {
+  createdAt: string;
+  email: string;
   firstName: string;
+  id: number;
+  image: string | null;
   lastName: string;
 }
 
