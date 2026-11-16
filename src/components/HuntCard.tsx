@@ -1,3 +1,5 @@
+import { faClock } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { DIFFICULTY_LABELS, formatDuration, formatOpeningDate } from "../hunts/hunt";
@@ -24,7 +26,7 @@ export default function HuntCard({ hunt, state }: ListedHunt) {
         <h2>{hunt.label}</h2>
         {hunt.description && <p>{hunt.description}</p>}
         <p className="hunt-card__meta">
-          <span aria-hidden="true">⏱</span> Durée estimée {formatDuration(hunt.duration)}
+          <FontAwesomeIcon icon={faClock} /> Durée estimée {formatDuration(hunt.duration)}
         </p>
       </div>
 

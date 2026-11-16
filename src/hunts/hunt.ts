@@ -9,6 +9,8 @@ export interface Hunt {
   duration: number;
   id: number;
   image?: string | null;
+  isIndividual?: boolean;
+  isPrivate?: boolean;
   label: string;
 }
 
