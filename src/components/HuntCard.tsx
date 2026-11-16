@@ -40,7 +40,7 @@ export default function HuntCard({ hunt, state }: ListedHunt) {
           </>
         ) : (
           <Link to={`/hunts/${String(hunt.id)}/start`} className="button">
-            Rejoindre<span className="visually-hidden"> la chasse {hunt.label}</span>
+            Détails<span className="visually-hidden"> de la chasse {hunt.label}</span>
           </Link>
         )}
       </div>
