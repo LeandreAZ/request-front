@@ -1,3 +1,5 @@
+import { faClock, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
@@ -36,7 +38,7 @@ function HuntSummary({ hunt }: { hunt: Hunt }) {
       <h2>{hunt.label}</h2>
       {hunt.description && <p>{hunt.description}</p>}
       <p className="hunt-start__meta">
-        <span aria-hidden="true">⏱</span> Durée estimée {formatDuration(hunt.duration)}
+        <FontAwesomeIcon icon={faClock} /> Durée estimée {formatDuration(hunt.duration)}
         {hunt.isPrivate && <> · Chasse privée</>}
       </p>
     </article>
@@ -75,7 +77,7 @@ function StartForm({ hunt }: { hunt: Hunt }) {
   return (
     <form className="hunt-start__location" onSubmit={handleSubmit}>
       <h2>
-        <span aria-hidden="true">📍</span> Active ta localisation
+        <FontAwesomeIcon icon={faLocationDot} className="hunt-start__icon" /> Active ta localisation
       </h2>
       <p>
         Certaines énigmes se valident en te rendant sur place : l'application doit connaître ta position pendant la chasse. Sans localisation, tu ne peux pas

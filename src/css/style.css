@@ -694,6 +694,10 @@ h6,
   border-color: var(--gold);
 }
 
+.hunt-start__icon {
+  color: var(--gold);
+}
+
 .hunt-start__badge {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
