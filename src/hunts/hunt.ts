@@ -23,17 +23,19 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   medium: "Intermédiaire",
 };
 
-const MS_PER_MINUTE = 60_000;
+const MS_PER_SECOND = 1000;
+const SECONDS_PER_MINUTE = 60;
 const MINUTES_PER_HOUR = 60;
 
 export function huntState(hunt: Hunt, now: number): HuntState {
   if (!hunt.available) return "closed";
   if (now < Date.parse(hunt.dateStart)) return "upcoming";
-  if (now + hunt.duration * MS_PER_MINUTE > Date.parse(hunt.dateEnd)) return "closed";
+  if (now + hunt.duration * MS_PER_SECOND > Date.parse(hunt.dateEnd)) return "closed";
   return "open";
 }
 
-export function formatDuration(minutes: number): string {
+export function formatDuration(seconds: number): string {
+  const minutes = Math.round(seconds / SECONDS_PER_MINUTE);
   if (minutes < MINUTES_PER_HOUR) return `~${String(minutes)} min`;
   const hours = Math.floor(minutes / MINUTES_PER_HOUR);
   const rest = minutes % MINUTES_PER_HOUR;
