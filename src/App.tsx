@@ -10,6 +10,7 @@ import HuntsPage from "./pages/HuntsPage";
 import HuntStartPage from "./pages/HuntStartPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import ProfilePage from "./pages/ProfilePage";
 import RankingPage from "./pages/RankingPage";
 import RegisterPage from "./pages/RegisterPage";
 
@@ -30,6 +31,7 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route path="/hunts/:huntId/start" element={<HuntStartPage />} />
             <Route path="/hunts/:huntId/riddle" element={<HuntRiddlePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

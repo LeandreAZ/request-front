@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [payload, authenticatedFetch]);
 
   const value = useMemo(
-    () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload, user }),
+    () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload, updateUser: setUser, user }),
     [payload, user, login, logout, authenticatedFetch],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

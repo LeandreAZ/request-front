@@ -6,6 +6,7 @@ import PageBanner from "../components/PageBanner";
 import PasswordField from "../components/PasswordField";
 
 const REGISTERED_NOTICE = "Compte créé, vous pouvez vous connecter";
+const EMAIL_CHANGED_NOTICE = "Adresse e-mail modifiée, reconnectez-vous avec la nouvelle adresse";
 
 function loginErrorMessage(caught: unknown): string {
   if (caught instanceof InvalidCredentialsError) return "Adresse e-mail ou mot de passe incorrect.";
@@ -48,6 +49,11 @@ export default function LoginPage() {
         {searchParams.get("created") === "1" && (
           <p className="auth-form__notice" role="status">
             {REGISTERED_NOTICE}
+          </p>
+        )}
+        {searchParams.get("email_changed") === "1" && (
+          <p className="auth-form__notice" role="status">
+            {EMAIL_CHANGED_NOTICE}
           </p>
         )}
 

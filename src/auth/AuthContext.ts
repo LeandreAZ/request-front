@@ -2,7 +2,11 @@ import { createContext } from "react";
 import type { TokenPayload } from "./decodeToken";
 
 export interface CurrentUser {
+  createdAt: string;
+  email: string;
   firstName: string;
+  id: number;
+  image: string | null;
   lastName: string;
 }
 
@@ -12,6 +16,7 @@ export interface AuthContextValue {
   user: CurrentUser | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  updateUser: (user: CurrentUser) => void;
   authenticatedFetch: (path: string, init?: RequestInit) => Promise<Response>;
 }
 
