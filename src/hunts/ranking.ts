@@ -32,3 +32,7 @@ export function sortByTime(entries: RankingEntry[]): RankingEntry[] {
   const sorted = [...entries].sort((first, second) => first.time - second.time);
   return sorted.map((entry) => ({ ...entry, rank: sorted.findIndex((other) => other.time === entry.time) + 1 }));
 }
+
+export function playerInitials(player: RankingPlayer): string {
+  return `${player.firstName.charAt(0)}${player.lastName.charAt(0)}`.toUpperCase();
+}
