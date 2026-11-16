@@ -1189,3 +1189,36 @@ h6,
 
   background: var(--surface-raised);
 }
+
+.profile__columns {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.profile-form {
+  gap: 0;
+}
+
+.profile-form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.profile-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.profile-form__row .form-field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+@media (width >= 64rem) {
+  .profile__columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

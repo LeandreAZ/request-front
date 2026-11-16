@@ -1,5 +1,6 @@
 import { useAuth } from "../auth/useAuth";
 import PageBanner from "../components/PageBanner";
+import ProfileForm from "../components/ProfileForm";
 import ProfileIdentity from "../components/ProfileIdentity";
 
 export default function ProfilePage() {
@@ -15,7 +16,12 @@ export default function ProfilePage() {
             Chargement du profil…
           </p>
         ) : (
-          <ProfileIdentity roles={payload?.roles ?? []} user={user} />
+          <>
+            <ProfileIdentity roles={payload?.roles ?? []} user={user} />
+            <div className="profile__columns">
+              <ProfileForm user={user} />
+            </div>
+          </>
         )}
       </section>
     </>
