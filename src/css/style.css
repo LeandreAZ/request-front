@@ -667,7 +667,8 @@ h6,
 }
 
 .hunt-start__summary,
-.hunt-start__location {
+.hunt-start__location,
+.hunt-start__ranking {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -685,7 +686,8 @@ h6,
 }
 
 .hunt-start__summary h2,
-.hunt-start__location h2 {
+.hunt-start__location h2,
+.hunt-start__ranking h2 {
   font-size: 1.2rem;
   color: var(--text);
 }
