@@ -4,6 +4,7 @@ import RequireGuest from "./auth/RequireGuest";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import HomePage from "./pages/HomePage";
+import HuntRiddlePage from "./pages/HuntRiddlePage";
 import HuntsPage from "./pages/HuntsPage";
 import HuntStartPage from "./pages/HuntStartPage";
 import LoginPage from "./pages/LoginPage";
@@ -24,6 +25,7 @@ export default function App() {
           </Route>
           <Route element={<RequireAuth />}>
             <Route path="/hunts/:huntId/start" element={<HuntStartPage />} />
+            <Route path="/hunts/:huntId/riddle" element={<HuntRiddlePage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
