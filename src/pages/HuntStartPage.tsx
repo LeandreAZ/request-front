@@ -1,12 +1,14 @@
-import { faClock, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { faClock, faLocationDot, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
+import RankingTable from "../components/RankingTable";
 import { LocationError, type LocationFailure, requestPosition } from "../hunts/geolocation";
 import { DIFFICULTY_LABELS, formatDuration, type Hunt } from "../hunts/hunt";
 import { StartHuntError, useStartHunt } from "../hunts/startHunt";
 import { useHunt } from "../hunts/useHunt";
+import { useRanking } from "../hunts/useRanking";
 
 type Step = "idle" | "locating" | "starting";
 
@@ -112,6 +114,32 @@ function StartForm({ hunt }: { hunt: Hunt }) {
   );
 }
 
+function HuntRanking({ hunt }: { hunt: Hunt }) {
+  const { result, retry } = useRanking(String(hunt.id));
+
+  return (
+    <section className="hunt-start__ranking" aria-labelledby="hunt-ranking-title">
+      <h2 id="hunt-ranking-title">
+        <FontAwesomeIcon icon={faTrophy} className="hunt-start__icon" /> Classement
+      </h2>
+      {result.status === "loading" && (
+        <p className="ranking__message" role="status">
+          Chargement du classement…
+        </p>
+      )}
+      {result.status === "error" && (
+        <div className="ranking__message" role="alert">
+          <p>Impossible de charger le classement. Vérifie ta connexion puis réessaie.</p>
+          <button type="button" className="button" onClick={retry}>
+            Réessayer
+          </button>
+        </div>
+      )}
+      {result.status === "ready" && <RankingTable entries={result.entries} />}
+    </section>
+  );
+}
+
 export default function HuntStartPage() {
   const { huntId } = useParams();
   const { result, retry } = useHunt(huntId);
@@ -145,6 +173,7 @@ export default function HuntStartPage() {
           <>
             <HuntSummary hunt={result.hunt} />
             <StartForm hunt={result.hunt} />
+            <HuntRanking hunt={result.hunt} />
           </>
         )}
         <Link to="/hunts" className="button">
