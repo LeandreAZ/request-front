@@ -41,3 +41,8 @@ export function playerInitials(player: RankingPlayer): string {
 export function isPodium(entry: RankingEntry): boolean {
   return entry.rank <= PODIUM_SIZE;
 }
+
+// The API sends no player id, so the current player is recognised by name.
+export function isSamePlayer(player: RankingPlayer, user: { firstName: string; lastName: string } | null): boolean {
+  return user !== null && player.firstName === user.firstName && player.lastName === user.lastName;
+}
