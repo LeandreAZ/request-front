@@ -27,3 +27,8 @@ export function formatTime(totalSeconds: number): string {
   if (minutes > 0) return `${String(minutes)}m ${pad(seconds)}s`;
   return `${String(seconds)}s`;
 }
+
+export function sortByTime(entries: RankingEntry[]): RankingEntry[] {
+  const sorted = [...entries].sort((first, second) => first.time - second.time);
+  return sorted.map((entry) => ({ ...entry, rank: sorted.findIndex((other) => other.time === entry.time) + 1 }));
+}
