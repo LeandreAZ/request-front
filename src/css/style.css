@@ -1494,3 +1494,88 @@ h6,
     align-items: start;
   }
 }
+
+/* Riddle page */
+
+.riddle {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.riddle__status,
+.riddle-card {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.riddle__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.riddle-timer {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.riddle-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 25%);
+}
+
+.riddle-card__header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.riddle-card__pin {
+  margin-top: 0.3rem;
+  color: var(--error);
+}
+
+.riddle-card__badge {
+  display: inline-block;
+
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  background: var(--wine);
+}
+
+.riddle-card__title {
+  margin-top: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.riddle-card__image {
+  width: 100%;
+  max-height: 16rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.riddle-card__statement {
+  font-size: 1.05rem;
+}
