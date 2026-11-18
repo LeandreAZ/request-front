@@ -12,6 +12,7 @@ export interface Hunt {
   isIndividual?: boolean;
   isPrivate?: boolean;
   label: string;
+  riddleCount?: number;
 }
 
 // "upcoming": listed but greyed until it opens; "closed": hidden, the player could not finish it in time.
