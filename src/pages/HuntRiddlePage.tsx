@@ -1,23 +1,64 @@
-import { Link, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
+import RiddleCard from "../components/RiddleCard";
+import RiddleTimer from "../components/RiddleTimer";
+import { useHunt } from "../hunts/useHunt";
+import { type GameState, useRiddleGame } from "../hunts/useRiddleGame";
 
-// Landing page once the hunt is started. The riddle itself and its timer come with their own ticket.
+function bannerTitle(state: GameState, total: number | null): string {
+  if (state.status !== "playing") return "Énigme en cours";
+  const current = String(state.snapshot.currentRiddle);
+  return total === null ? `Énigme ${current}` : `Énigme ${current} sur ${String(total)}`;
+}
+
 export default function HuntRiddlePage() {
-  const { huntId } = useParams();
+  const { huntId = "" } = useParams();
+  const { result: huntResult } = useHunt(huntId);
+  const { reload, state } = useRiddleGame(huntId);
+
+  if (state.status === "not-registered") return <Navigate to="/hunts" replace />;
+
+  const hunt = huntResult.status === "ready" ? huntResult.hunt : null;
+  const total = hunt?.riddleCount ?? null;
 
   return (
     <>
       <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Énigme en cours" }]}
-        caption={`Chasse n°${huntId ?? ""}`}
-        title="La chasse est lancée"
-      >
-        <p>L'affichage de l'énigme arrive bientôt.</p>
-      </PageBanner>
-      <section className="page">
-        <Link to="/hunts" className="button">
-          Retour aux chasses
-        </Link>
+        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Énigme" }]}
+        caption={hunt?.label}
+        title={bannerTitle(state, total)}
+      />
+
+      <section className="page riddle">
+        {state.status === "loading" && (
+          <p className="hunts__message" role="status">
+            Chargement de l'énigme…
+          </p>
+        )}
+        {state.status === "error" && (
+          <div className="hunts__message" role="alert">
+            <p>Impossible de charger l'énigme. Vérifie ta connexion puis réessaie.</p>
+            <button type="button" className="button" onClick={reload}>
+              Réessayer
+            </button>
+          </div>
+        )}
+        {state.status === "idle" && (
+          <p className="hunts__message" role="status">
+            Aucune énigme en cours pour le moment.
+          </p>
+        )}
+        {state.status === "playing" && (
+          <>
+            <div className="riddle__status">
+              <RiddleTimer
+                key={`${String(state.snapshot.elapsedTime)}-${String(state.snapshot.currentMalus)}`}
+                baseSeconds={state.snapshot.elapsedTime + state.snapshot.currentMalus}
+              />
+            </div>
+            <RiddleCard riddle={state.riddle} />
+          </>
+        )}
       </section>
     </>
   );
