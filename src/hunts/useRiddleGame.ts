@@ -1,0 +1,62 @@
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "../auth/useAuth";
+import type { HuntParticipation, Riddle, Snapshot } from "./riddle";
+
+const HTTP_NOT_FOUND = 404;
+const READ_HEADERS = { Accept: "application/ld+json" };
+
+export type GameState =
+  { riddle: Riddle; snapshot: Snapshot; status: "playing" } | { status: "error" } | { status: "idle" } | { status: "loading" } | { status: "not-registered" };
+
+type ApiFetch = (path: string, init?: RequestInit) => Promise<Response>;
+
+function toSnapshot(participation: HuntParticipation): Snapshot {
+  return {
+    currentMalus: participation.currentMalus,
+    currentRiddle: participation.currentRiddle,
+    elapsedTime: participation.elapsedTime,
+  };
+}
+
+async function fetchRiddle(apiFetch: ApiFetch, path: string, signal: AbortSignal): Promise<Riddle | null> {
+  const response = await apiFetch(`${path}/riddle`, { headers: READ_HEADERS, signal });
+  return response.ok ? ((await response.json()) as Riddle) : null;
+}
+
+async function loadGame(apiFetch: ApiFetch, path: string, signal: AbortSignal): Promise<GameState> {
+  const response = await apiFetch(`${path}/participation`, { headers: READ_HEADERS, signal });
+  if (response.status === HTTP_NOT_FOUND) return { status: "not-registered" };
+  if (!response.ok) return { status: "error" };
+
+  const participation = (await response.json()) as HuntParticipation;
+  if (participation.participationStatus !== "in_progress" || !participation.riddleRunning) return { status: "idle" };
+
+  const riddle = await fetchRiddle(apiFetch, path, signal);
+  return riddle === null ? { status: "error" } : { riddle, snapshot: toSnapshot(participation), status: "playing" };
+}
+
+export function useRiddleGame(huntId: string) {
+  const { authenticatedFetch } = useAuth();
+  const path = `/api/hunts/${encodeURIComponent(huntId)}`;
+  const [state, setState] = useState<GameState>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadGame(authenticatedFetch, path, controller.signal)
+      .then(setState)
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ status: "error" });
+      });
+    return () => {
+      controller.abort();
+    };
+  }, [attempt, authenticatedFetch, path]);
+
+  const reload = useCallback(() => {
+    setState({ status: "loading" });
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return { reload, state };
+}
