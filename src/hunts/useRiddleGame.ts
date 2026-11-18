@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../auth/useAuth";
-import type { HuntParticipation, Riddle, Snapshot } from "./riddle";
+import type { AnswerResult, HuntParticipation, Riddle, Snapshot } from "./riddle";
 
 const HTTP_NOT_FOUND = 404;
 const READ_HEADERS = { Accept: "application/ld+json" };
@@ -15,6 +15,14 @@ function toSnapshot(participation: HuntParticipation): Snapshot {
     currentMalus: participation.currentMalus,
     currentRiddle: participation.currentRiddle,
     elapsedTime: participation.elapsedTime,
+  };
+}
+
+function toSnapshotFromAnswer(result: AnswerResult): Snapshot {
+  return {
+    currentMalus: result.currentMalus,
+    currentRiddle: result.currentRiddle,
+    elapsedTime: result.currentTime,
   };
 }
 
@@ -58,5 +66,16 @@ export function useRiddleGame(huntId: string) {
     setAttempt((current) => current + 1);
   }, []);
 
-  return { reload, state };
+  function applyAnswer(result: AnswerResult) {
+    if (result.correct) {
+      reload();
+      return;
+    }
+
+    if (state.status === "playing") {
+      setState({ ...state, snapshot: toSnapshotFromAnswer(result) });
+    }
+  }
+
+  return { applyAnswer, reload, state };
 }

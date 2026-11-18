@@ -1,5 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
+import RiddleAnswer from "../components/RiddleAnswer";
 import RiddleCard from "../components/RiddleCard";
 import RiddleTimer from "../components/RiddleTimer";
 import { useHunt } from "../hunts/useHunt";
@@ -14,7 +15,7 @@ function bannerTitle(state: GameState, total: number | null): string {
 export default function HuntRiddlePage() {
   const { huntId = "" } = useParams();
   const { result: huntResult } = useHunt(huntId);
-  const { reload, state } = useRiddleGame(huntId);
+  const { applyAnswer, reload, state } = useRiddleGame(huntId);
 
   if (state.status === "not-registered") return <Navigate to="/hunts" replace />;
 
@@ -57,6 +58,7 @@ export default function HuntRiddlePage() {
               />
             </div>
             <RiddleCard riddle={state.riddle} />
+            <RiddleAnswer key={state.riddle.id} huntId={huntId} riddle={state.riddle} onAnswered={applyAnswer} />
           </>
         )}
       </section>
