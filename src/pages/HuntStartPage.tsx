@@ -4,20 +4,13 @@ import { type SyntheticEvent, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import RankingTable from "../components/RankingTable";
-import { LocationError, type LocationFailure, requestPosition } from "../hunts/geolocation";
+import { LOCATION_MESSAGES, LocationError, requestPosition } from "../hunts/geolocation";
 import { DIFFICULTY_LABELS, formatDuration, type Hunt } from "../hunts/hunt";
 import { StartHuntError, useStartHunt } from "../hunts/startHunt";
 import { useHunt } from "../hunts/useHunt";
 import { useRanking } from "../hunts/useRanking";
 
 type Step = "idle" | "locating" | "starting";
-
-const LOCATION_MESSAGES: Record<LocationFailure, string> = {
-  denied:
-    "Tu as refusé la localisation. Elle est obligatoire pour jouer : autorise-la pour ce site dans les réglages du navigateur (le cadenas à gauche de l'adresse), puis réessaie.",
-  unavailable: "Ta position n'a pas pu être trouvée. Vérifie que la localisation de ton appareil est activée, puis réessaie.",
-  unsupported: "Ton navigateur ne permet pas la localisation : utilise un navigateur récent pour jouer.",
-};
 
 const BUTTON_LABELS: Record<Step, string> = {
   idle: "Activer la localisation et lancer la chasse",
