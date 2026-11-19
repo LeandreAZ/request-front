@@ -37,7 +37,7 @@ export default function NextRiddleScreen({ huntId, onStarted }: NextRiddleScreen
 
   return (
     <div className="riddle-next">
-      <p className="riddle-next__title">Bonne réponse !</p>
+      <h2 className="riddle-next__title">Bonne réponse !</h2>
       <p>Le chrono est en pause. Lance l'énigme suivante quand tu es prêt.</p>
 
       {error !== null && (
@@ -48,7 +48,7 @@ export default function NextRiddleScreen({ huntId, onStarted }: NextRiddleScreen
 
       <button
         type="button"
-        className="button"
+        className="riddle-answer__submit"
         disabled={isStarting}
         onClick={() => {
           startNextRiddle().catch(() => null);

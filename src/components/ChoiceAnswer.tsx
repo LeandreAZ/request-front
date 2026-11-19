@@ -1,12 +1,14 @@
 import { type SyntheticEvent, useState } from "react";
 import type { Answer, Choice } from "../hunts/riddle";
+import AnswerFooter from "./AnswerFooter";
 interface ChoiceAnswerProps {
   choices: Choice[];
   isSending: boolean;
+  note: string | null;
   onSubmit: (answer: Answer) => void;
 }
 
-export default function ChoiceAnswer({ choices, isSending, onSubmit }: ChoiceAnswerProps) {
+export default function ChoiceAnswer({ choices, isSending, note, onSubmit }: ChoiceAnswerProps) {
   const [choiceId, setChoiceId] = useState<number | null>(null);
 
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
@@ -19,7 +21,7 @@ export default function ChoiceAnswer({ choices, isSending, onSubmit }: ChoiceAns
   return (
     <form className="riddle-answer__form" onSubmit={handleSubmit}>
       <fieldset className="riddle-answer__choices">
-        <legend>Choisis une réponse</legend>
+        <legend className="visually-hidden">Choisis une réponse</legend>
         {choices.map((choice) => (
           <label key={choice.id} className="riddle-answer__choice">
             <input
@@ -35,9 +37,11 @@ export default function ChoiceAnswer({ choices, isSending, onSubmit }: ChoiceAns
         ))}
       </fieldset>
 
-      <button type="submit" className="button" disabled={choiceId === null || isSending}>
-        Valider ma réponse
-      </button>
+      <AnswerFooter note={note}>
+        <button type="submit" className="riddle-answer__submit" disabled={choiceId === null || isSending}>
+          Valider ma réponse
+        </button>
+      </AnswerFooter>
     </form>
   );
 }

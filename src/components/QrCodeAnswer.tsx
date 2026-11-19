@@ -1,9 +1,11 @@
 import { Html5Qrcode } from "html5-qrcode";
 import { useEffect, useRef, useState } from "react";
 import type { Answer } from "../hunts/riddle";
+import AnswerFooter from "./AnswerFooter";
 
 interface QrCodeAnswerProps {
   isSending: boolean;
+  note: string | null;
   onSubmit: (answer: Answer) => void;
 }
 
@@ -17,7 +19,7 @@ async function stopCamera(scanner: Html5Qrcode | null) {
   }
 }
 
-export default function QrCodeAnswer({ isSending, onSubmit }: QrCodeAnswerProps) {
+export default function QrCodeAnswer({ isSending, note, onSubmit }: QrCodeAnswerProps) {
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -76,28 +78,30 @@ export default function QrCodeAnswer({ isSending, onSubmit }: QrCodeAnswerProps)
         </p>
       )}
 
-      {isScanning ? (
-        <button
-          type="button"
-          className="button"
-          onClick={() => {
-            stopScanner().catch(() => null);
-          }}
-        >
-          Annuler
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="button"
-          disabled={isSending}
-          onClick={() => {
-            startScanner().catch(() => null);
-          }}
-        >
-          Scanner le QR code
-        </button>
-      )}
+      <AnswerFooter note={note}>
+        {isScanning ? (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              stopScanner().catch(() => null);
+            }}
+          >
+            Annuler
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="riddle-answer__submit"
+            disabled={isSending}
+            onClick={() => {
+              startScanner().catch(() => null);
+            }}
+          >
+            Scanner le QR code
+          </button>
+        )}
+      </AnswerFooter>
     </div>
   );
 }

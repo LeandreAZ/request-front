@@ -1,11 +1,13 @@
 import { type SyntheticEvent, useState } from "react";
 import type { Answer } from "../hunts/riddle";
+import AnswerFooter from "./AnswerFooter";
 interface TextAnswerProps {
   isSending: boolean;
+  note: string | null;
   onSubmit: (answer: Answer) => void;
 }
 
-export default function TextAnswer({ isSending, onSubmit }: TextAnswerProps) {
+export default function TextAnswer({ isSending, note, onSubmit }: TextAnswerProps) {
   const [text, setText] = useState("");
   const isEmpty = text.trim() === "";
 
@@ -16,7 +18,7 @@ export default function TextAnswer({ isSending, onSubmit }: TextAnswerProps) {
 
   return (
     <form className="riddle-answer__form" onSubmit={handleSubmit}>
-      <div className="form-field">
+      <div className="riddle-answer__field">
         <label htmlFor="riddle-answer-text">Ta réponse</label>
         <input
           id="riddle-answer-text"
@@ -29,9 +31,11 @@ export default function TextAnswer({ isSending, onSubmit }: TextAnswerProps) {
         />
       </div>
 
-      <button type="submit" className="button" disabled={isEmpty || isSending}>
-        Valider ma réponse
-      </button>
+      <AnswerFooter note={note}>
+        <button type="submit" className="riddle-answer__submit" disabled={isEmpty || isSending}>
+          Valider ma réponse
+        </button>
+      </AnswerFooter>
     </form>
   );
 }
