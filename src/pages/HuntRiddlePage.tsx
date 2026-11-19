@@ -69,8 +69,9 @@ export default function HuntRiddlePage() {
                 baseSeconds={state.snapshot.elapsedTime + state.snapshot.currentMalus}
               />
             </div>
-            <RiddleCard riddle={state.riddle} />
-            <RiddleAnswer key={state.riddle.id} huntId={huntId} riddle={state.riddle} onAnswered={applyAnswer} />
+            <RiddleCard riddle={state.riddle}>
+              <RiddleAnswer key={state.riddle.id} huntId={huntId} riddle={state.riddle} onAnswered={applyAnswer} />
+            </RiddleCard>
           </>
         )}
       </section>
