@@ -1679,6 +1679,14 @@ h6,
   background: var(--gold);
 }
 
+@media (width >= 40rem) {
+  .hunt-end__trophy {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
 .riddle-answer,
 .riddle-answer__form {
   display: flex;
