@@ -6,7 +6,13 @@ const HTTP_NOT_FOUND = 404;
 const READ_HEADERS = { Accept: "application/ld+json" };
 
 export type GameState =
-  { riddle: Riddle; snapshot: Snapshot; status: "playing" } | { status: "error" } | { status: "idle" } | { status: "loading" } | { status: "not-registered" };
+  | { riddle: Riddle; snapshot: Snapshot; status: "playing" }
+  | { status: "between" }
+  | { status: "error" }
+  | { status: "finished" }
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "not-registered" };
 
 type ApiFetch = (path: string, init?: RequestInit) => Promise<Response>;
 
@@ -31,16 +37,41 @@ async function fetchRiddle(apiFetch: ApiFetch, path: string, signal: AbortSignal
   return response.ok ? ((await response.json()) as Riddle) : null;
 }
 
+function stateWithoutRiddle(participation: HuntParticipation): GameState {
+  if (participation.participationStatus === "finished") {
+    return { status: "finished" };
+  }
+  if (participation.participationStatus === "paused") {
+    return { status: "idle" };
+  }
+
+  return { status: "between" };
+}
+
+function stateWithRiddle(riddle: Riddle | null, participation: HuntParticipation): GameState {
+  if (riddle === null) {
+    return { status: "error" };
+  }
+
+  return { riddle, snapshot: toSnapshot(participation), status: "playing" };
+}
+
 async function loadGame(apiFetch: ApiFetch, path: string, signal: AbortSignal): Promise<GameState> {
   const response = await apiFetch(`${path}/participation`, { headers: READ_HEADERS, signal });
-  if (response.status === HTTP_NOT_FOUND) return { status: "not-registered" };
-  if (!response.ok) return { status: "error" };
+  if (response.status === HTTP_NOT_FOUND) {
+    return { status: "not-registered" };
+  }
+  if (!response.ok) {
+    return { status: "error" };
+  }
 
   const participation = (await response.json()) as HuntParticipation;
-  if (participation.participationStatus !== "in_progress" || !participation.riddleRunning) return { status: "idle" };
+  if (participation.participationStatus !== "in_progress" || !participation.riddleRunning) {
+    return stateWithoutRiddle(participation);
+  }
 
   const riddle = await fetchRiddle(apiFetch, path, signal);
-  return riddle === null ? { status: "error" } : { riddle, snapshot: toSnapshot(participation), status: "playing" };
+  return stateWithRiddle(riddle, participation);
 }
 
 export function useRiddleGame(huntId: string) {
