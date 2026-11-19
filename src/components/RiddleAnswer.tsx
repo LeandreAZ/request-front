@@ -3,6 +3,7 @@ import type { Answer, AnswerResult, Riddle } from "../hunts/riddle";
 import { useAnswer } from "../hunts/useAnswer";
 import { formatPlayTime } from "../profile/profile";
 import ChoiceAnswer from "./ChoiceAnswer";
+import GpsAnswer from "./GpsAnswer";
 import TextAnswer from "./TextAnswer";
 
 const QrCodeAnswer = lazy(() => import("./QrCodeAnswer"));
@@ -32,6 +33,8 @@ export default function RiddleAnswer({ huntId, onAnswered, riddle }: RiddleAnswe
             <QrCodeAnswer isSending={isSending} onSubmit={submit} />
           </Suspense>
         );
+      case "gps":
+        return <GpsAnswer send={send} />;
       default:
         return null;
     }

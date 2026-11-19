@@ -16,6 +16,9 @@ function resultMessage(result: AnswerResult, riddle: Riddle): string | null {
   if (result.correct) {
     return null;
   }
+  if (riddle.type === "gps") {
+    return "Pas encore au bon endroit.";
+  }
   if (!riddle.hasPenalty) {
     return "Mauvaise réponse.";
   }
