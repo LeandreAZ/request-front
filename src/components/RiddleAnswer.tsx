@@ -1,8 +1,11 @@
+import { lazy, Suspense } from "react";
 import type { Answer, AnswerResult, Riddle } from "../hunts/riddle";
 import { useAnswer } from "../hunts/useAnswer";
 import { formatPlayTime } from "../profile/profile";
 import ChoiceAnswer from "./ChoiceAnswer";
 import TextAnswer from "./TextAnswer";
+
+const QrCodeAnswer = lazy(() => import("./QrCodeAnswer"));
 
 interface RiddleAnswerProps {
   huntId: string;
@@ -23,6 +26,12 @@ export default function RiddleAnswer({ huntId, onAnswered, riddle }: RiddleAnswe
         return <TextAnswer isSending={isSending} onSubmit={submit} />;
       case "multiple_choice":
         return <ChoiceAnswer choices={riddle.choices} isSending={isSending} onSubmit={submit} />;
+      case "qr_code":
+        return (
+          <Suspense fallback={<p>Chargement du scanner…</p>}>
+            <QrCodeAnswer isSending={isSending} onSubmit={submit} />
+          </Suspense>
+        );
       default:
         return null;
     }
