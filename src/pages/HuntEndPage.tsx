@@ -1,6 +1,6 @@
 import { faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import PageBanner from "../components/PageBanner";
 import RiddleResultsTable from "../components/RiddleResultsTable";
@@ -41,6 +41,11 @@ export default function HuntEndPage() {
   const { result: huntResult } = useHunt(huntId);
   const hunt = huntResult.status === "ready" ? huntResult.hunt : null;
   const riddleCount = hunt?.riddleCount ?? null;
+
+  // not finished yet: back to the riddle
+  if (result.status === "ready" && result.player.participationStatus !== "finished") {
+    return <Navigate to={`/hunts/${huntId}/riddle`} replace />;
+  }
 
   // rank from the api, not resorted
   const rank = result.status === "ready" ? (result.entries.find((entry) => isSamePlayer(entry.player, user))?.rank ?? null) : null;
