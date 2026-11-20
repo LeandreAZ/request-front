@@ -10,6 +10,12 @@ export class LocationError extends Error {
   }
 }
 
+export const LOCATION_MESSAGES: Record<LocationFailure, string> = {
+  denied: "Tu as refusé la localisation. Elle est obligatoire pour jouer.",
+  unavailable: "Ta position n'a pas pu être trouvée. Vérifie que la localisation de ton appareil est activée.",
+  unsupported: "Ton navigateur ne permet pas la localisation.",
+};
+
 const LOCATION_TIMEOUT_MS = 15_000;
 
 // Asks the browser for the position. The browser shows its own permission prompt the first time.

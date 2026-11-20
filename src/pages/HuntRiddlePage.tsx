@@ -1,22 +1,34 @@
 import { Navigate, useParams } from "react-router-dom";
+import NextRiddleScreen from "../components/NextRiddleScreen";
 import PageBanner from "../components/PageBanner";
+import RiddleAnswer from "../components/RiddleAnswer";
 import RiddleCard from "../components/RiddleCard";
 import RiddleTimer from "../components/RiddleTimer";
 import { useHunt } from "../hunts/useHunt";
 import { type GameState, useRiddleGame } from "../hunts/useRiddleGame";
 
 function bannerTitle(state: GameState, total: number | null): string {
-  if (state.status !== "playing") return "Énigme en cours";
+  if (state.status !== "playing") {
+    return "Énigme en cours";
+  }
   const current = String(state.snapshot.currentRiddle);
-  return total === null ? `Énigme ${current}` : `Énigme ${current} sur ${String(total)}`;
+  if (total === null) {
+    return `Énigme ${current}`;
+  }
+  return `Énigme ${current} sur ${String(total)}`;
 }
 
 export default function HuntRiddlePage() {
   const { huntId = "" } = useParams();
   const { result: huntResult } = useHunt(huntId);
-  const { reload, state } = useRiddleGame(huntId);
+  const { applyAnswer, reload, state } = useRiddleGame(huntId);
 
-  if (state.status === "not-registered") return <Navigate to="/hunts" replace />;
+  if (state.status === "not-registered") {
+    return <Navigate to="/hunts" replace />;
+  }
+  if (state.status === "finished") {
+    return <Navigate to={`/hunts/${huntId}/end`} replace />;
+  }
 
   const hunt = huntResult.status === "ready" ? huntResult.hunt : null;
   const total = hunt?.riddleCount ?? null;
@@ -48,6 +60,7 @@ export default function HuntRiddlePage() {
             Aucune énigme en cours pour le moment.
           </p>
         )}
+        {state.status === "between" && <NextRiddleScreen huntId={huntId} onStarted={reload} />}
         {state.status === "playing" && (
           <>
             <div className="riddle__status">
@@ -56,7 +69,9 @@ export default function HuntRiddlePage() {
                 baseSeconds={state.snapshot.elapsedTime + state.snapshot.currentMalus}
               />
             </div>
-            <RiddleCard riddle={state.riddle} />
+            <RiddleCard riddle={state.riddle}>
+              <RiddleAnswer key={state.riddle.id} huntId={huntId} riddle={state.riddle} onAnswered={applyAnswer} />
+            </RiddleCard>
           </>
         )}
       </section>
