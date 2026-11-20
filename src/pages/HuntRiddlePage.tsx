@@ -7,6 +7,9 @@ import RiddleTimer from "../components/RiddleTimer";
 import { useHunt } from "../hunts/useHunt";
 import { type GameState, useRiddleGame } from "../hunts/useRiddleGame";
 
+// Landing page once the hunt is started. The riddle itself and its timer come with their own ticket.
+// eslint-disable-next-line no-warning-comments
+// todo: navigate to /hunts/:huntId/end when the answer returns participationStatus "finished"
 function bannerTitle(state: GameState, total: number | null): string {
   if (state.status !== "playing") {
     return "Énigme en cours";
