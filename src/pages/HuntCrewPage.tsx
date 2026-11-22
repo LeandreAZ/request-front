@@ -6,6 +6,7 @@ import PageBanner from "../components/PageBanner";
 import { type CrewView, isFounder, memberName } from "../hunts/crew";
 import { type Hunt, isTeamHunt } from "../hunts/hunt";
 import { useHunt } from "../hunts/useHunt";
+import { useHuntCrews } from "../hunts/useHuntCrews";
 import { useMyCrew } from "../hunts/useMyCrew";
 
 function LockedNotice() {
@@ -47,6 +48,53 @@ function MyCrew({ crew, hunt }: { crew: CrewView; hunt: Hunt }) {
   );
 }
 
+// Read only for now: creating and joining a crew come in the next tickets.
+function HuntCrews({ hunt }: { hunt: Hunt }) {
+  const { result, retry } = useHuntCrews(String(hunt.id));
+
+  return (
+    <section className="crew-room__card" aria-labelledby="hunt-crews-title">
+      <h2 id="hunt-crews-title">
+        <FontAwesomeIcon icon={faUsers} className="crew-room__icon" /> Les équipes de la chasse
+      </h2>
+      <p>Tu n'as pas encore d'équipe pour cette chasse. Voici les équipes déjà formées.</p>
+      {result.status === "loading" && (
+        <p className="hunts__message" role="status">
+          Chargement des équipes…
+        </p>
+      )}
+      {result.status === "error" && (
+        <div className="hunts__message" role="alert">
+          <p>Impossible de charger les équipes. Vérifie ta connexion puis réessaie.</p>
+          <button type="button" className="button" onClick={retry}>
+            Réessayer
+          </button>
+        </div>
+      )}
+      {result.status === "ready" && result.crews.length === 0 && <p className="crew-room__empty">Aucune équipe n'a encore été créée.</p>}
+      {result.status === "ready" && result.crews.length > 0 && (
+        <ul className="crew-room__list">
+          {result.crews.map((crew) => (
+            <li key={crew.id} className="crew-room__item">
+              <div className="crew-room__item-head">
+                <strong>{crew.label}</strong>
+                {crew.isLocked ? (
+                  <span className="crew-room__tag crew-room__tag--locked">
+                    <FontAwesomeIcon icon={faLock} /> Verrouillée
+                  </span>
+                ) : (
+                  <span className="crew-room__tag">{crew.placesLeft === 0 ? "Complète" : `${String(crew.placesLeft)} place(s) libre(s)`}</span>
+                )}
+              </div>
+              <p className="crew-room__item-members">{crew.members.map(memberName).join(", ")}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 function CrewRoom({ hunt }: { hunt: Hunt }) {
   const { result, retry } = useMyCrew(String(hunt.id));
 
@@ -68,7 +116,7 @@ function CrewRoom({ hunt }: { hunt: Hunt }) {
     );
   }
   if (result.status === "no-crew") {
-    return <p className="hunts__message">Tu n'as pas encore d'équipe pour cette chasse.</p>;
+    return <HuntCrews hunt={hunt} />;
   }
   return <MyCrew crew={result.crew} hunt={hunt} />;
 }
