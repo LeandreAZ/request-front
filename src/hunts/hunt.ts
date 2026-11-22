@@ -12,7 +12,14 @@ export interface Hunt {
   isIndividual?: boolean;
   isPrivate?: boolean;
   label: string;
+  // Max players per crew, only meaningful for a team hunt (isIndividual false).
+  nbMaxParticipants?: number;
   riddleCount?: number;
+}
+
+// A hunt is solo unless the API says it is played in crews.
+export function isTeamHunt(hunt: Hunt): boolean {
+  return hunt.isIndividual === false;
 }
 
 // "upcoming": listed but greyed until it opens; "closed": hidden, the player could not finish it in time.
