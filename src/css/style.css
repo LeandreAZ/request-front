@@ -306,57 +306,37 @@ h6,
 
 .footer {
   margin-top: 3rem;
-  padding: 2rem 1rem 1.5rem;
-  border-top: 1px solid var(--border);
+  padding: 0 1rem 1.5rem;
   font-size: 0.9rem;
 }
 
-.footer__columns,
-.footer__bottom {
+.footer__inner {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
 
   max-width: var(--content-width);
   margin: 0 auto;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--wine);
 }
 
-.footer__brand p:last-child {
-  max-width: 18rem;
-  margin-top: 0.5rem;
-  color: var(--muted);
-}
-
-.footer__column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer__column h2 {
-  font-size: 0.85rem;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.footer__column a {
+.footer__inner a {
   color: var(--muted);
   text-decoration: none;
 }
 
-.footer__column a:hover {
+.footer__inner a:hover {
+  color: var(--gold);
+}
+
+.footer__inner .footer__logo {
   color: var(--text);
 }
 
-.footer__bottom {
-  gap: 0.5rem;
-
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--border);
-
-  font-size: 0.8rem;
+.footer__copyright {
+  margin-left: auto;
   color: var(--muted);
 }
 
@@ -1412,16 +1392,6 @@ h6,
   .dropdown__menu--end {
     right: 0;
     left: auto;
-  }
-
-  .footer__columns {
-    flex-flow: row wrap;
-    justify-content: space-between;
-  }
-
-  .footer__bottom {
-    flex-direction: row;
-    justify-content: space-between;
   }
 }
 
