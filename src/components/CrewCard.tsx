@@ -8,6 +8,9 @@ import ConfirmButton from "./ConfirmButton";
 import CrewCode from "./CrewCode";
 import CrewMembers from "./CrewMembers";
 import CrewSettings from "./CrewSettings";
+import HuntStartForm from "./HuntStartForm";
+
+const LOCK_WARNING = "Dès qu'un membre lance la chasse, l'équipe est verrouillée : plus personne ne pourra la rejoindre, la quitter ni la modifier.";
 
 function LockedNotice() {
   return (
@@ -51,6 +54,7 @@ export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hun
       {!crew.isFounder && !crew.isLocked && (
         <p className="crew-settings__hint">Seul le fondateur peut renommer l'équipe, changer son code ou gérer les membres.</p>
       )}
+      <HuntStartForm hunt={hunt} startLabel="Commencer la chasse" warning={crew.isLocked ? null : LOCK_WARNING} />
       {canLeave(crew) && (
         <div className="crew-room__actions">
           <ConfirmButton confirmLabel="Quitter" disabled={isPending} message={leaveMessage(crew)} onConfirm={leave}>
