@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../auth/useAuth";
+import { resumeParticipation } from "./pauseParticipation";
 import type { AnswerResult, HuntParticipation, Riddle, Snapshot } from "./riddle";
 
 const HTTP_NOT_FOUND = 404;
@@ -56,7 +57,29 @@ function stateWithRiddle(riddle: Riddle | null, participation: HuntParticipation
   return { riddle, snapshot: toSnapshot(participation), status: "playing" };
 }
 
-async function loadGame(apiFetch: ApiFetch, path: string, signal: AbortSignal): Promise<GameState> {
+// The player left between two riddles and comes back: resume first, a paused participation cannot launch the next riddle.
+async function resumeIfPaused(apiFetch: ApiFetch, huntId: string, participation: HuntParticipation): Promise<HuntParticipation | null> {
+  if (participation.participationStatus !== "paused") {
+    return participation;
+  }
+
+  const response = await resumeParticipation(apiFetch, huntId);
+  return response.ok ? { ...participation, participationStatus: "in_progress" } : null;
+}
+
+async function gameStateOf(participation: HuntParticipation | null, loadRiddle: () => Promise<Riddle | null>): Promise<GameState> {
+  if (participation === null) {
+    return { status: "error" };
+  }
+  if (participation.participationStatus !== "in_progress" || !participation.riddleRunning) {
+    return stateWithoutRiddle(participation);
+  }
+
+  return stateWithRiddle(await loadRiddle(), participation);
+}
+
+async function loadGame(apiFetch: ApiFetch, huntId: string, signal: AbortSignal): Promise<GameState> {
+  const path = `/api/hunts/${encodeURIComponent(huntId)}`;
   const response = await apiFetch(`${path}/participation`, { headers: READ_HEADERS, signal });
   if (response.status === HTTP_NOT_FOUND) {
     return { status: "not-registered" };
@@ -65,24 +88,18 @@ async function loadGame(apiFetch: ApiFetch, path: string, signal: AbortSignal): 
     return { status: "error" };
   }
 
-  const participation = (await response.json()) as HuntParticipation;
-  if (participation.participationStatus !== "in_progress" || !participation.riddleRunning) {
-    return stateWithoutRiddle(participation);
-  }
-
-  const riddle = await fetchRiddle(apiFetch, path, signal);
-  return stateWithRiddle(riddle, participation);
+  const participation = await resumeIfPaused(apiFetch, huntId, (await response.json()) as HuntParticipation);
+  return gameStateOf(participation, () => fetchRiddle(apiFetch, path, signal));
 }
 
 export function useRiddleGame(huntId: string) {
   const { authenticatedFetch } = useAuth();
-  const path = `/api/hunts/${encodeURIComponent(huntId)}`;
   const [state, setState] = useState<GameState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    loadGame(authenticatedFetch, path, controller.signal)
+    loadGame(authenticatedFetch, huntId, controller.signal)
       .then(setState)
       .catch(() => {
         if (!controller.signal.aborted) setState({ status: "error" });
@@ -90,7 +107,7 @@ export function useRiddleGame(huntId: string) {
     return () => {
       controller.abort();
     };
-  }, [attempt, authenticatedFetch, path]);
+  }, [attempt, authenticatedFetch, huntId]);
 
   const reload = useCallback(() => {
     setState({ status: "loading" });
