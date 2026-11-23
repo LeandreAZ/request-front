@@ -1,11 +1,11 @@
 import { faClock, faLocationDot, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type SyntheticEvent, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import RankingTable from "../components/RankingTable";
 import { LOCATION_MESSAGES, LocationError, requestPosition } from "../hunts/geolocation";
-import { DIFFICULTY_LABELS, formatDuration, type Hunt } from "../hunts/hunt";
+import { DIFFICULTY_LABELS, formatDuration, type Hunt, isTeamHunt } from "../hunts/hunt";
 import { StartHuntError, useStartHunt } from "../hunts/startHunt";
 import { useHunt } from "../hunts/useHunt";
 import { useRanking } from "../hunts/useRanking";
@@ -136,6 +136,11 @@ function HuntRanking({ hunt }: { hunt: Hunt }) {
 export default function HuntStartPage() {
   const { huntId } = useParams();
   const { result, retry } = useHunt(huntId);
+
+  // A team hunt is started from the crew room, a solo hunt keeps this page.
+  if (result.status === "ready" && isTeamHunt(result.hunt)) {
+    return <Navigate to={`/hunts/${String(result.hunt.id)}/crew`} replace />;
+  }
 
   return (
     <>

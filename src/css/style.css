@@ -780,6 +780,133 @@ h6,
   background: var(--muted);
 }
 
+/* Crew room of a team hunt */
+
+.crew-room {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.crew-room__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+
+  width: 100%;
+  max-width: 40rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  color: var(--muted);
+
+  background: var(--surface);
+}
+
+.crew-room__card h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.crew-room__card--mine {
+  border-color: var(--gold);
+}
+
+.crew-room__caption {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.crew-room__icon {
+  color: var(--gold);
+}
+
+.crew-room__locked {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+
+  color: var(--gold);
+}
+
+.crew-room__places {
+  font-size: 0.9rem;
+}
+
+.crew-room__members,
+.crew-room__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.crew-room__member,
+.crew-room__item {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: var(--surface-raised);
+}
+
+.crew-room__member {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.crew-room__me {
+  color: var(--muted);
+}
+
+.crew-room__founder {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.crew-room__item-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.crew-room__item-members {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.crew-room__tag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.crew-room__tag--locked {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 /* Home Hero */
 .home-hero {
   position: relative;
