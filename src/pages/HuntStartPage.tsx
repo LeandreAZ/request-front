@@ -1,111 +1,13 @@
-import { faClock, faLocationDot, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { type SyntheticEvent, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
+import HuntStartForm from "../components/HuntStartForm";
+import HuntSummary from "../components/HuntSummary";
 import PageBanner from "../components/PageBanner";
 import RankingTable from "../components/RankingTable";
-import { LOCATION_MESSAGES, LocationError, requestPosition } from "../hunts/geolocation";
-import { DIFFICULTY_LABELS, formatDuration, type Hunt, isTeamHunt } from "../hunts/hunt";
-import { StartHuntError, useStartHunt } from "../hunts/startHunt";
+import { type Hunt, isTeamHunt } from "../hunts/hunt";
 import { useHunt } from "../hunts/useHunt";
 import { useRanking } from "../hunts/useRanking";
-
-type Step = "idle" | "locating" | "starting";
-
-const BUTTON_LABELS: Record<Step, string> = {
-  idle: "Activer la localisation et lancer la chasse",
-  locating: "Localisation en cours…",
-  starting: "Lancement de la chasse…",
-};
-
-const isGeolocationSupported = "geolocation" in navigator;
-
-function errorMessage(caught: unknown): string {
-  if (caught instanceof LocationError) return LOCATION_MESSAGES[caught.reason];
-  if (caught instanceof StartHuntError) return caught.message;
-  return "Une erreur inattendue est survenue.";
-}
-
-function HuntSummary({ hunt }: { hunt: Hunt }) {
-  return (
-    <article className="hunt-start__summary">
-      <span className={`hunt-start__badge hunt-start__badge--${hunt.difficulty}`}>{DIFFICULTY_LABELS[hunt.difficulty]}</span>
-      <h2>{hunt.label}</h2>
-      {hunt.description && <p>{hunt.description}</p>}
-      <p className="hunt-start__meta">
-        <FontAwesomeIcon icon={faClock} /> Durée estimée {formatDuration(hunt.duration)}
-        {hunt.isPrivate && <> · Chasse privée</>}
-      </p>
-    </article>
-  );
-}
-
-// The location is required for every hunt: the player only starts once the browser gave a position.
-function StartForm({ hunt }: { hunt: Hunt }) {
-  const navigate = useNavigate();
-  const startHunt = useStartHunt(String(hunt.id));
-  const [step, setStep] = useState<Step>("idle");
-  const [accessCode, setAccessCode] = useState("");
-  const [error, setError] = useState<string | null>(isGeolocationSupported ? null : LOCATION_MESSAGES.unsupported);
-
-  async function start() {
-    setError(null);
-    setStep("locating");
-    try {
-      await requestPosition();
-      setStep("starting");
-      await startHunt(accessCode);
-      await navigate(`/hunts/${String(hunt.id)}/riddle`);
-    } catch (caught) {
-      setError(errorMessage(caught));
-      setStep("idle");
-    }
-  }
-
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
-    event.preventDefault();
-    start().catch(() => {
-      setError("Une erreur inattendue est survenue.");
-    });
-  }
-
-  return (
-    <form className="hunt-start__location" onSubmit={handleSubmit}>
-      <h2>
-        <FontAwesomeIcon icon={faLocationDot} className="hunt-start__icon" /> Active ta localisation
-      </h2>
-      <p>
-        Certaines énigmes se valident en te rendant sur place : l'application doit connaître ta position pendant la chasse. Sans localisation, tu ne peux pas
-        jouer. Le chronomètre ne démarre qu'une fois la chasse lancée.
-      </p>
-
-      {hunt.isPrivate && (
-        <label className="hunt-start__code">
-          Code d'accès de la chasse
-          <input
-            type="text"
-            autoComplete="off"
-            required
-            value={accessCode}
-            onChange={(event) => {
-              setAccessCode(event.target.value);
-            }}
-          />
-        </label>
-      )}
-
-      {error && (
-        <p className="hunt-start__error" role="alert">
-          {error}
-        </p>
-      )}
-
-      <button type="submit" className="hunt-start__submit" disabled={step !== "idle" || !isGeolocationSupported}>
-        {BUTTON_LABELS[step]}
-      </button>
-    </form>
-  );
-}
 
 function HuntRanking({ hunt }: { hunt: Hunt }) {
   const { result, retry } = useRanking(String(hunt.id));
@@ -170,7 +72,7 @@ export default function HuntStartPage() {
         {result.status === "ready" && (
           <>
             <HuntSummary hunt={result.hunt} />
-            <StartForm hunt={result.hunt} />
+            <HuntStartForm hunt={result.hunt} />
             <HuntRanking hunt={result.hunt} />
           </>
         )}
