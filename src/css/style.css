@@ -959,6 +959,33 @@ h6,
   border-top: 1px solid var(--border);
 }
 
+/* partie réservée au fondateur */
+.crew-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.crew-settings h3 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.crew-settings__hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.crew-settings .auth-form button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.25rem;
+}
+
 /* Home Hero */
 .home-hero {
   position: relative;

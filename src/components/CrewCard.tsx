@@ -5,6 +5,7 @@ import { type CrewView, isFounder, memberName } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
 import { useCrewActions } from "../hunts/useCrewActions";
 import ConfirmButton from "./ConfirmButton";
+import CrewSettings from "./CrewSettings";
 
 function LockedNotice() {
   return (
@@ -24,7 +25,7 @@ function leaveMessage(crew: CrewView): string {
 // The crew of the player, with its members and the places left.
 export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hunt: Hunt; onChange: () => void }) {
   const { user } = useAuth();
-  const { error, isPending, leave } = useCrewActions(String(hunt.id), onChange);
+  const { changeCode, error, isPending, leave, rename } = useCrewActions(String(hunt.id), onChange);
   const maxMembers = hunt.nbMaxParticipants ?? crew.members.length + crew.placesLeft;
 
   return (
@@ -55,6 +56,7 @@ export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hun
           </li>
         ))}
       </ul>
+      {crew.isFounder && <CrewSettings crew={crew} isPending={isPending} onChangeCode={changeCode} onRename={rename} />}
       <div className="crew-room__actions">
         <ConfirmButton confirmLabel="Quitter" disabled={isPending} message={leaveMessage(crew)} onConfirm={leave}>
           Quitter l'équipe

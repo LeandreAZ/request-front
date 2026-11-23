@@ -74,10 +74,14 @@ export function useCrewActions(huntId: string, onDone: () => void) {
   );
 
   return {
+    // que le password ici, le label reste tel quel
+    changeCode: (password: string) => send({ body: { password }, method: "PATCH", path: "" }),
     error,
     isPending,
     leave: () => {
       fire({ method: "DELETE", path: "" });
     },
+    // on envoie que le label, le code bouge pas
+    rename: (label: string) => send({ body: { label }, method: "PATCH", path: "" }),
   };
 }
