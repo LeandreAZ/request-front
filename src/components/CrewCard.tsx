@@ -5,6 +5,7 @@ import { canLeave, canManage, type CrewView } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
 import { useCrewActions } from "../hunts/useCrewActions";
 import ConfirmButton from "./ConfirmButton";
+import CrewCode from "./CrewCode";
 import CrewMembers from "./CrewMembers";
 import CrewSettings from "./CrewSettings";
 
@@ -44,6 +45,7 @@ export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hun
       <p className="crew-room__places">
         {crew.members.length} / {maxMembers} joueurs, {crew.placesLeft === 0 ? "équipe complète" : `${String(crew.placesLeft)} place(s) libre(s)`}
       </p>
+      {typeof crew.code === "string" && <CrewCode code={crew.code} />}
       <CrewMembers crew={crew} isPending={isPending} onRemove={removeMember} onTransfer={transferFounder} userId={user?.id ?? null} />
       {canManage(crew) && <CrewSettings crew={crew} isPending={isPending} onChangeCode={changeCode} onRename={rename} />}
       {!crew.isFounder && !crew.isLocked && (

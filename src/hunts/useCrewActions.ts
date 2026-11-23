@@ -5,7 +5,6 @@ import { useAuth } from "../auth/useAuth";
 type Method = "DELETE" | "PATCH" | "POST";
 
 interface ApiError {
-  detail?: string;
   violations?: { message: string }[];
 }
 
@@ -15,16 +14,29 @@ interface CrewRequest {
   path: string;
 }
 
-const UNREACHABLE_MESSAGE = "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie.";
+const HTTP_FORBIDDEN = 403;
+const HTTP_NOT_FOUND = 404;
+const HTTP_CONFLICT = 409;
+const HTTP_SERVER_ERROR = 500;
 
-// l'api renvoie soit des violations (422) soit un detail, on prend ce qu'il y a
+const UNREACHABLE_MESSAGE = "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie.";
+const SERVER_MESSAGE = "Le serveur rencontre un problème. Réessaie plus tard.";
+const DEFAULT_MESSAGE = "Cette action n'est pas possible pour le moment.";
+
+// meme principe que crewActions.ts : le detail du back est en anglais donc on met nos messages
+const MESSAGES: Record<number, string> = {
+  [HTTP_CONFLICT]: "Impossible : l'équipe est verrouillée (un membre a commencé la chasse) ou ce nom est déjà pris.",
+  [HTTP_FORBIDDEN]: "Seul le fondateur peut faire ça.",
+  [HTTP_NOT_FOUND]: "Ce joueur n'est plus dans l'équipe, ou toi non plus.",
+};
+
+// les violations (422) sont deja en français, on les affiche telles quelles
 async function errorMessage(response: Response): Promise<string> {
   const body = (await response.json().catch(() => ({}))) as ApiError;
   const violations = body.violations ?? [];
-  const detail = body.detail ?? "";
   if (violations.length > 0) return violations.map((violation) => violation.message).join(" ");
-  if (detail !== "") return detail;
-  return `Le serveur a refusé l'action (${String(response.status)}).`;
+  if (response.status >= HTTP_SERVER_ERROR) return SERVER_MESSAGE;
+  return MESSAGES[response.status] ?? DEFAULT_MESSAGE;
 }
 
 function contentType(method: Method): string {

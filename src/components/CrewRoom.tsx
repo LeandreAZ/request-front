@@ -25,7 +25,7 @@ export default function CrewRoom({ hunt }: { hunt: Hunt }) {
     );
   }
   if (result.status === "no-crew") {
-    return <CrewList hunt={hunt} />;
+    return <CrewList hunt={hunt} onChanged={retry} />;
   }
   // apres une action on recharge : si le joueur est parti on retombe sur la liste des équipes
   return <CrewCard crew={result.crew} hunt={hunt} onChange={refresh} />;
