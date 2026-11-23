@@ -907,6 +907,10 @@ h6,
   color: var(--gold);
 }
 
+.crew-room__form {
+  width: 100%;
+}
+
 /* Home Hero */
 .home-hero {
   position: relative;
