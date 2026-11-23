@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAuth } from "../auth/useAuth";
 import { type CrewView, isFounder, memberName } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
+import CrewCode from "./CrewCode";
 
 function LockedNotice() {
   return (
@@ -27,6 +28,7 @@ export default function CrewCard({ crew, hunt }: { crew: CrewView; hunt: Hunt })
       <p className="crew-room__places">
         {crew.members.length} / {maxMembers} joueurs, {crew.placesLeft === 0 ? "équipe complète" : `${String(crew.placesLeft)} place(s) libre(s)`}
       </p>
+      {typeof crew.code === "string" && <CrewCode code={crew.code} />}
       <ul className="crew-room__members">
         {crew.members.map((member) => (
           <li key={member.id} className="crew-room__member">
