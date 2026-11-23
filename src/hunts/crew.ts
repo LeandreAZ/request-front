@@ -32,6 +32,16 @@ export function isFounder(crew: CrewView, member: CrewMember): boolean {
   return crew.founder.id === member.id;
 }
 
+// une fois verrouillée l'api refuse tout, donc on montre plus rien
+export function canLeave(crew: CrewView): boolean {
+  return !crew.isLocked;
+}
+
+// renommer, changer le code, retirer, transférer : que le fondateur
+export function canManage(crew: CrewView): boolean {
+  return crew.isFounder && !crew.isLocked;
+}
+
 export function memberName(member: CrewMember): string {
   return `${member.firstName} ${member.lastName}`;
 }

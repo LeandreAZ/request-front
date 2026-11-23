@@ -5,7 +5,7 @@ import CrewList from "./CrewList";
 
 // Shows the crew of the player, or the crews of the hunt when the player has none yet.
 export default function CrewRoom({ hunt }: { hunt: Hunt }) {
-  const { result, retry } = useMyCrew(String(hunt.id));
+  const { refresh, result, retry } = useMyCrew(String(hunt.id));
 
   if (result.status === "loading") {
     return (
@@ -27,5 +27,6 @@ export default function CrewRoom({ hunt }: { hunt: Hunt }) {
   if (result.status === "no-crew") {
     return <CrewList hunt={hunt} onChanged={retry} />;
   }
-  return <CrewCard crew={result.crew} hunt={hunt} />;
+  // apres une action on recharge : si le joueur est parti on retombe sur la liste des équipes
+  return <CrewCard crew={result.crew} hunt={hunt} onChange={refresh} />;
 }

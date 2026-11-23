@@ -658,6 +658,38 @@ h6,
   border-color: var(--border);
 }
 
+/* bouton rouge pour les actions destructrices (quitter, retirer...) */
+.button--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.button--danger:hover {
+  color: var(--bg);
+  background: var(--error);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  padding: 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: 0.5rem;
+}
+
+.confirm__message {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.confirm__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Confirmation page before starting a hunt */
 
 .hunt-start {
@@ -880,6 +912,23 @@ h6,
   color: var(--gold);
 }
 
+.crew-room__member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* quand on demande la confirmation on prend toute la ligne sinon c'est tassé */
+.crew-room__member-actions:has(.confirm) {
+  flex-basis: 100%;
+}
+
+.crew-room__member-actions .button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+}
+
 .crew-room__item-head {
   display: flex;
   flex-wrap: wrap;
@@ -956,6 +1005,52 @@ h6,
 
   opacity: 0.6;
   background: var(--surface-raised);
+}
+
+.crew-room__error {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: 0.5rem;
+
+  color: var(--error);
+}
+
+.crew-room__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* partie réservée au fondateur */
+.crew-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.crew-settings h3 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.crew-settings__hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.crew-settings .auth-form button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.25rem;
 }
 
 /* Home Hero */

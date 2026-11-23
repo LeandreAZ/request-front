@@ -40,5 +40,10 @@ export function useMyCrew(huntId: string) {
     setAttempt((current) => current + 1);
   }, []);
 
-  return { result, retry };
+  // recharge l'équipe apres une action, sans repasser par "chargement" sinon tout clignote
+  const refresh = useCallback(() => {
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return { refresh, result, retry };
 }
