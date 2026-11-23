@@ -22,6 +22,16 @@ export function isTeamHunt(hunt: Hunt): boolean {
   return hunt.isIndividual === false;
 }
 
+export function playModeLabel(hunt: Hunt): string {
+  if (!isTeamHunt(hunt)) {
+    return "Solo";
+  }
+  if (typeof hunt.nbMaxParticipants !== "number") {
+    return "Équipe";
+  }
+  return `Équipe (max ${String(hunt.nbMaxParticipants)} joueurs)`;
+}
+
 // "upcoming": listed but greyed until it opens; "closed": hidden, the player could not finish it in time.
 export type HuntState = "closed" | "open" | "upcoming";
 

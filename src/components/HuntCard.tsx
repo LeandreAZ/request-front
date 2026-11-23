@@ -2,7 +2,7 @@ import { faClock } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { DIFFICULTY_LABELS, formatDuration, formatOpeningDate } from "../hunts/hunt";
+import { DIFFICULTY_LABELS, formatDuration, formatOpeningDate, playModeLabel } from "../hunts/hunt";
 import type { ListedHunt } from "../hunts/useHunts";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -20,6 +20,7 @@ export default function HuntCard({ hunt, state }: ListedHunt) {
     <article className={isUpcoming ? "hunt-card hunt-card--upcoming" : "hunt-card"}>
       <div className={`hunt-card__cover hunt-card__cover--${hunt.difficulty}`} style={coverStyle(hunt.image)}>
         <span className="hunt-card__badge">{DIFFICULTY_LABELS[hunt.difficulty]}</span>
+        <span className="hunt-card__badge hunt-card__badge--mode">{playModeLabel(hunt)}</span>
       </div>
 
       <div className="hunt-card__body">
