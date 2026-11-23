@@ -16,7 +16,7 @@ function refusalMessage(status: number): string {
     case HTTP_NOT_FOUND:
       return "Cette chasse n'existe plus.";
     case HTTP_UNPROCESSABLE:
-      return "Cette chasse ne peut pas être lancée : elle est fermée, se termine trop tôt, ou se joue en équipe.";
+      return "Cette chasse ne peut pas être lancée : elle est fermée, se termine trop tôt, ou se joue en équipe et tu n'as pas encore d'équipe.";
     default:
       return "Le serveur rencontre un problème. Réessaie plus tard.";
   }
