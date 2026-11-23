@@ -1,43 +1,21 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 
+// One line footer, on the model of the Studio footer of the back-end.
 export default function Footer() {
   const { isAuthenticated } = useAuth();
 
   return (
     <footer className="footer">
-      <div className="footer__columns">
-        <div className="footer__brand">
-          <p className="logo">Re'Quest</p>
-          <p>Des chasses au trésor pour découvrir le campus en résolvant des énigmes.</p>
-          <br />
-          <p>&copy; 2026 Re'Quest </p>
-        </div>
-
-        <nav className="footer__column" aria-labelledby="footer-browse">
-          <h2 id="footer-browse">Naviguer</h2>
-          <Link to="/">Page d'accueil</Link>
-          <Link to="/how-it-works">Comment ça marche</Link>
-          <Link to="/hunts">Liste des chasses</Link>
-        </nav>
-
-        <nav className="footer__column" aria-labelledby="footer-account">
-          <h2 id="footer-account">Compte</h2>
-          {isAuthenticated ? (
-            <Link to="/profile">Mon profil</Link>
-          ) : (
-            <>
-              <Link to="/login">Se connecter</Link>
-              <Link to="/register">S'inscrire</Link>
-            </>
-          )}
-        </nav>
-
-        <nav className="footer__column" aria-labelledby="footer-university">
-          <h2 id="footer-university">Université</h2>
-          <a href="https://example.invalid">Université de Reims Champagne-Ardenne</a>
-        </nav>
-      </div>
+      <nav className="footer__inner" aria-label="Pied de page">
+        <Link to="/" className="logo footer__logo">
+          Re'Quest
+        </Link>
+        <Link to="/">Accueil</Link>
+        <Link to="/hunts">Chasses</Link>
+        {isAuthenticated ? <Link to="/profile">Mon profil</Link> : <Link to="/login">Se connecter</Link>}
+        <span className="footer__copyright">&copy; {new Date().getFullYear()} Re'Quest</span>
+      </nav>
     </footer>
   );
 }
