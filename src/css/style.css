@@ -912,6 +912,23 @@ h6,
   color: var(--gold);
 }
 
+.crew-room__member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* quand on demande la confirmation on prend toute la ligne sinon c'est tassé */
+.crew-room__member-actions:has(.confirm) {
+  flex-basis: 100%;
+}
+
+.crew-room__member-actions .button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+}
+
 .crew-room__item-head {
   display: flex;
   flex-wrap: wrap;

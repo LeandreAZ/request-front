@@ -1,16 +1,17 @@
-import { faCrown, faLock, faUsers } from "@fortawesome/free-solid-svg-icons";
+import { faLock, faUsers } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAuth } from "../auth/useAuth";
-import { type CrewView, isFounder, memberName } from "../hunts/crew";
+import { canLeave, canManage, type CrewView } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
 import { useCrewActions } from "../hunts/useCrewActions";
 import ConfirmButton from "./ConfirmButton";
+import CrewMembers from "./CrewMembers";
 import CrewSettings from "./CrewSettings";
 
 function LockedNotice() {
   return (
     <p className="crew-room__locked" role="status">
-      <FontAwesomeIcon icon={faLock} /> Équipe verrouillée : un membre a déjà commencé la chasse, plus personne ne peut la rejoindre ni la quitter.
+      <FontAwesomeIcon icon={faLock} /> Équipe verrouillée : un membre a déjà commencé la chasse, plus personne ne peut la rejoindre, la quitter ni la modifier.
     </p>
   );
 }
@@ -25,7 +26,7 @@ function leaveMessage(crew: CrewView): string {
 // The crew of the player, with its members and the places left.
 export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hunt: Hunt; onChange: () => void }) {
   const { user } = useAuth();
-  const { changeCode, error, isPending, leave, rename } = useCrewActions(String(hunt.id), onChange);
+  const { changeCode, error, isPending, leave, removeMember, rename, transferFounder } = useCrewActions(String(hunt.id), onChange);
   const maxMembers = hunt.nbMaxParticipants ?? crew.members.length + crew.placesLeft;
 
   return (
@@ -43,25 +44,18 @@ export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hun
       <p className="crew-room__places">
         {crew.members.length} / {maxMembers} joueurs, {crew.placesLeft === 0 ? "équipe complète" : `${String(crew.placesLeft)} place(s) libre(s)`}
       </p>
-      <ul className="crew-room__members">
-        {crew.members.map((member) => (
-          <li key={member.id} className="crew-room__member">
-            <span>{memberName(member)}</span>
-            {member.id === user?.id && <span className="crew-room__me"> (toi)</span>}
-            {isFounder(crew, member) && (
-              <span className="crew-room__founder">
-                <FontAwesomeIcon icon={faCrown} /> Fondateur
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-      {crew.isFounder && <CrewSettings crew={crew} isPending={isPending} onChangeCode={changeCode} onRename={rename} />}
-      <div className="crew-room__actions">
-        <ConfirmButton confirmLabel="Quitter" disabled={isPending} message={leaveMessage(crew)} onConfirm={leave}>
-          Quitter l'équipe
-        </ConfirmButton>
-      </div>
+      <CrewMembers crew={crew} isPending={isPending} onRemove={removeMember} onTransfer={transferFounder} userId={user?.id ?? null} />
+      {canManage(crew) && <CrewSettings crew={crew} isPending={isPending} onChangeCode={changeCode} onRename={rename} />}
+      {!crew.isFounder && !crew.isLocked && (
+        <p className="crew-settings__hint">Seul le fondateur peut renommer l'équipe, changer son code ou gérer les membres.</p>
+      )}
+      {canLeave(crew) && (
+        <div className="crew-room__actions">
+          <ConfirmButton confirmLabel="Quitter" disabled={isPending} message={leaveMessage(crew)} onConfirm={leave}>
+            Quitter l'équipe
+          </ConfirmButton>
+        </div>
+      )}
     </article>
   );
 }

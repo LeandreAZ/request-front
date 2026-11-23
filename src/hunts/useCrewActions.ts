@@ -57,7 +57,9 @@ export function useCrewActions(huntId: string, onDone: () => void) {
       const message = await requestCrew(authenticatedFetch, huntId, request).catch(() => UNREACHABLE_MESSAGE);
       setIsPending(false);
       setError(message);
-      if (message === null) onDone();
+      // on recharge meme si l'api a refusé : si l'équipe vient d'etre verrouillée ca cache les boutons
+      // (sauf si le serveur répond pas, sinon on perd la carte et le message)
+      if (message !== UNREACHABLE_MESSAGE) onDone();
       return message === null;
     },
     [authenticatedFetch, huntId, onDone],
@@ -81,7 +83,13 @@ export function useCrewActions(huntId: string, onDone: () => void) {
     leave: () => {
       fire({ method: "DELETE", path: "" });
     },
+    removeMember: (memberId: number) => {
+      fire({ method: "DELETE", path: `/members/${String(memberId)}` });
+    },
     // on envoie que le label, le code bouge pas
     rename: (label: string) => send({ body: { label }, method: "PATCH", path: "" }),
+    transferFounder: (memberId: number) => {
+      fire({ body: { userId: memberId }, method: "POST", path: "/founder" });
+    },
   };
 }
