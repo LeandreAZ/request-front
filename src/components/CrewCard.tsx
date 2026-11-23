@@ -4,6 +4,9 @@ import { useAuth } from "../auth/useAuth";
 import { type CrewView, isFounder, memberName } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
 import CrewCode from "./CrewCode";
+import HuntStartForm from "./HuntStartForm";
+
+const LOCK_WARNING = "Dès qu'un membre commence la chasse, l'équipe est verrouillée : plus personne ne pourra la rejoindre ni la quitter.";
 
 function LockedNotice() {
   return (
@@ -42,6 +45,7 @@ export default function CrewCard({ crew, hunt }: { crew: CrewView; hunt: Hunt })
           </li>
         ))}
       </ul>
+      <HuntStartForm hunt={hunt} startLabel="Commencer la chasse" warning={crew.isLocked ? null : LOCK_WARNING} />
     </article>
   );
 }
