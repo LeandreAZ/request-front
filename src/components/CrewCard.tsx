@@ -3,10 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAuth } from "../auth/useAuth";
 import { type CrewView, isFounder, memberName } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
-import CrewCode from "./CrewCode";
-import HuntStartForm from "./HuntStartForm";
-
-const LOCK_WARNING = "Dès qu'un membre commence la chasse, l'équipe est verrouillée : plus personne ne pourra la rejoindre ni la quitter.";
+import { useCrewActions } from "../hunts/useCrewActions";
+import ConfirmButton from "./ConfirmButton";
 
 function LockedNotice() {
   return (
@@ -16,9 +14,17 @@ function LockedNotice() {
   );
 }
 
+// meme regles que le back : seul on supprime l'équipe, fondateur on passe le role a quelqu'un au pif
+function leaveMessage(crew: CrewView): string {
+  if (crew.members.length <= 1) return "Tu es seul dans l'équipe, elle sera supprimée. Tu veux vraiment la quitter ?";
+  if (crew.isFounder) return "Un autre membre sera nommé fondateur au hasard. Tu veux vraiment quitter l'équipe ?";
+  return "Tu pourras rejoindre une autre équipe ensuite. Tu veux vraiment quitter celle-ci ?";
+}
+
 // The crew of the player, with its members and the places left.
-export default function CrewCard({ crew, hunt }: { crew: CrewView; hunt: Hunt }) {
+export default function CrewCard({ crew, hunt, onChange }: { crew: CrewView; hunt: Hunt; onChange: () => void }) {
   const { user } = useAuth();
+  const { error, isPending, leave } = useCrewActions(String(hunt.id), onChange);
   const maxMembers = hunt.nbMaxParticipants ?? crew.members.length + crew.placesLeft;
 
   return (
@@ -28,10 +34,14 @@ export default function CrewCard({ crew, hunt }: { crew: CrewView; hunt: Hunt })
         <FontAwesomeIcon icon={faUsers} className="crew-room__icon" /> {crew.label}
       </h2>
       {crew.isLocked && <LockedNotice />}
+      {error !== null && (
+        <p className="crew-room__error" role="alert">
+          {error}
+        </p>
+      )}
       <p className="crew-room__places">
         {crew.members.length} / {maxMembers} joueurs, {crew.placesLeft === 0 ? "équipe complète" : `${String(crew.placesLeft)} place(s) libre(s)`}
       </p>
-      {typeof crew.code === "string" && <CrewCode code={crew.code} />}
       <ul className="crew-room__members">
         {crew.members.map((member) => (
           <li key={member.id} className="crew-room__member">
@@ -45,7 +55,11 @@ export default function CrewCard({ crew, hunt }: { crew: CrewView; hunt: Hunt })
           </li>
         ))}
       </ul>
-      <HuntStartForm hunt={hunt} startLabel="Commencer la chasse" warning={crew.isLocked ? null : LOCK_WARNING} />
+      <div className="crew-room__actions">
+        <ConfirmButton confirmLabel="Quitter" disabled={isPending} message={leaveMessage(crew)} onConfirm={leave}>
+          Quitter l'équipe
+        </ConfirmButton>
+      </div>
     </article>
   );
 }

@@ -658,6 +658,38 @@ h6,
   border-color: var(--border);
 }
 
+/* bouton rouge pour les actions destructrices (quitter, retirer...) */
+.button--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.button--danger:hover {
+  color: var(--bg);
+  background: var(--error);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  padding: 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: 0.5rem;
+}
+
+.confirm__message {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.confirm__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Confirmation page before starting a hunt */
 
 .hunt-start {
@@ -908,54 +940,23 @@ h6,
   color: var(--gold);
 }
 
-.crew-room__form {
+.crew-room__error {
   width: 100%;
-  max-width: 24rem;
+  padding: 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: 0.5rem;
+
+  color: var(--error);
 }
 
-.crew-room .form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.crew-room__join {
-  margin-top: 0.5rem;
-}
-
-.crew-room__code {
+.crew-room__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  align-items: center;
-}
 
-.crew-room__code-value {
-  font-family: monospace;
-  font-size: 1.1rem;
-  color: var(--text);
-}
-
-/* "Rejoindre": gold button, greyed out when the crew is locked or full */
-.button.crew-room__join {
-  border-color: var(--gold);
-  color: var(--bg);
-  background: var(--gold);
-}
-
-.button.crew-room__join:hover {
-  background: var(--text);
-}
-
-.button.crew-room__join:disabled {
-  cursor: not-allowed;
-
-  border-color: var(--border);
-
-  color: var(--muted);
-
-  opacity: 0.6;
-  background: var(--surface-raised);
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 /* Home Hero */
