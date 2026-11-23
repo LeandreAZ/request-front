@@ -4,9 +4,9 @@ import { memberName } from "../hunts/crew";
 import type { Hunt } from "../hunts/hunt";
 import { useHuntCrews } from "../hunts/useHuntCrews";
 import CreateCrewForm from "./CreateCrewForm";
+import JoinCrewForm from "./JoinCrewForm";
 
-// The crews of the hunt, shown to a player without a crew, with the form to create one.
-// Joining a crew comes in the next step.
+// The crews of the hunt, shown to a player without a crew: he can join one with its code or create his own.
 export default function CrewList({ hunt, onChanged }: { hunt: Hunt; onChanged: () => void }) {
   const { result, retry } = useHuntCrews(String(hunt.id));
 
@@ -46,6 +46,7 @@ export default function CrewList({ hunt, onChanged }: { hunt: Hunt; onChanged: (
                   )}
                 </div>
                 <p className="crew-room__item-members">{crew.members.map(memberName).join(", ")}</p>
+                <JoinCrewForm crew={crew} hunt={hunt} onJoined={onChanged} />
               </li>
             ))}
           </ul>
