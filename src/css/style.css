@@ -1897,6 +1897,35 @@ h6,
   color: var(--muted);
 }
 
+.hunt-end__crew {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.hunt-end__crew h3 {
+  font-size: 1.15rem;
+}
+
+.hunt-end__crew-icon {
+  color: var(--gold);
+}
+
+.hunt-end__crew-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .hunt-end__badge {
   display: inline-block;
 
