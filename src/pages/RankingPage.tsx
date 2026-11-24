@@ -1,46 +1,24 @@
 import { type KeyboardEvent, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import CrewRankingTable from "../components/CrewRankingTable";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import CrewRanking from "../components/CrewRanking";
 import PageBanner from "../components/PageBanner";
 import RankingTable from "../components/RankingTable";
 import { isTeamHunt } from "../hunts/hunt";
-import { useCrewRanking } from "../hunts/useCrewRanking";
 import { useHunt } from "../hunts/useHunt";
-import { useMyCrew } from "../hunts/useMyCrew";
 import { useRanking } from "../hunts/useRanking";
 
 type Tab = "crews" | "players";
 
-function CrewRankingPanel({ huntId }: { huntId: string }) {
-  const { result, retry } = useCrewRanking(huntId);
-  const { result: myCrew } = useMyCrew(huntId);
-  const myCrewId = myCrew.status === "ready" ? myCrew.crew.id : null;
-
-  if (result.status === "loading") {
-    return (
-      <p className="ranking__message" role="status">
-        Chargement du classement des équipes…
-      </p>
-    );
-  }
-  if (result.status === "error") {
-    return (
-      <div className="ranking__message" role="alert">
-        <p>Impossible de charger le classement des équipes. Vérifiez votre connexion puis réessayez.</p>
-        <button type="button" className="button" onClick={retry}>
-          Réessayer
-        </button>
-      </div>
-    );
-  }
-  return <CrewRankingTable entries={result.entries} myCrewId={myCrewId} />;
+function useRankingTab() {
+  const [searchParams] = useSearchParams();
+  return useState<Tab>(searchParams.get("tab") === "crews" ? "crews" : "players");
 }
 
 export default function RankingPage() {
   const { huntId = "" } = useParams();
   const { result, retry } = useRanking(huntId);
   const { result: huntResult } = useHunt(huntId);
-  const [tab, setTab] = useState<Tab>("players");
+  const [tab, setTab] = useRankingTab();
   const huntLabel = result.status === "ready" ? result.huntLabel : null;
   const isTeam = huntResult.status === "ready" && isTeamHunt(huntResult.hunt);
 
@@ -121,7 +99,7 @@ export default function RankingPage() {
               {playersRanking}
             </div>
             <div role="tabpanel" id="ranking-panel-crews" aria-labelledby="ranking-tab-crews" hidden={tab !== "crews"}>
-              {tab === "crews" && <CrewRankingPanel huntId={huntId} />}
+              {tab === "crews" && <CrewRanking huntId={huntId} />}
             </div>
           </>
         ) : (
