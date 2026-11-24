@@ -81,7 +81,7 @@ export default function Header() {
           <NavLink to="/" end>
             Page d'accueil
           </NavLink>
-          <NavLink to="/how-it-works">Comment ça marche ?</NavLink>
+          <NavLink to="/how-it-works">FAQ</NavLink>
           <NavLink to="/hunts">Chasses</NavLink>
           <SessionMenu />
         </nav>
