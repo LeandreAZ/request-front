@@ -56,11 +56,7 @@ export default function HuntEndPage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Résultats" }]}
-        caption={hunt?.label}
-        title="Chasse terminée !"
-      >
+      <PageBanner title="Chasse terminée !">
         <p>Bravo, tu as résolu {riddleCount === null ? "toutes les" : `les ${String(riddleCount)}`} énigmes de la chasse.</p>
       </PageBanner>
 

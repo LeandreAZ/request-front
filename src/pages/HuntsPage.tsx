@@ -40,11 +40,7 @@ export default function HuntsPage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Chasse" }, { label: "Liste des chasses" }]}
-        caption="Chasse au trésor"
-        title="Toutes les chasses au trésor"
-      >
+      <PageBanner title="Toutes les chasses au trésor">
         <p>Choisis une chasse ouverte et rejoins-la. Filtre par niveau de difficulté pour trouver celle qui te convient.</p>
       </PageBanner>
 

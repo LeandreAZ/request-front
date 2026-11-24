@@ -19,7 +19,6 @@ export default function RankingPage() {
   const { result, retry } = useRanking(huntId);
   const { result: huntResult } = useHunt(huntId);
   const [tab, setTab] = useRankingTab();
-  const huntLabel = result.status === "ready" ? result.huntLabel : null;
   const isTeam = huntResult.status === "ready" && isTeamHunt(huntResult.hunt);
 
   function selectTab(next: Tab) {
@@ -54,11 +53,7 @@ export default function RankingPage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Classement" }]}
-        caption={huntLabel ?? `Chasse n°${huntId}`}
-        title="Classement"
-      >
+      <PageBanner title="Classement">
         <p>Compare ton temps avec celui des autres chasseurs. Le plus rapide l'emporte !</p>
       </PageBanner>
 

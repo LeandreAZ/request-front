@@ -44,7 +44,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <PageBanner breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Connexion" }]} caption="Compte" title="Connexion" />
+      <PageBanner title="Connexion" />
       <section className="page auth-page">
         {searchParams.get("created") === "1" && (
           <p className="auth-form__notice" role="status">

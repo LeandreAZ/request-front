@@ -38,11 +38,7 @@ export default function HuntRiddlePage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Énigme" }]}
-        caption={hunt?.label}
-        title={bannerTitle(state, total)}
-      />
+      <PageBanner title={bannerTitle(state, total)} />
 
       <section className="page riddle">
         {state.status === "loading" && (
