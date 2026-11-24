@@ -234,7 +234,7 @@ h6,
   background: linear-gradient(135deg, var(--gold), #b5604a);
 }
 
-/* Page banner and breadcrumb */
+/* Page banner */
 
 .main {
   flex: 1;
@@ -256,43 +256,7 @@ h6,
   padding: 2rem 1rem;
 }
 
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-
-  padding: 0;
-
-  font-size: 0.8rem;
-  color: var(--muted);
-  list-style: none;
-}
-
-.breadcrumb li + li::before {
-  content: "/ ";
-  opacity: 0.6;
-}
-
-.breadcrumb a {
-  text-decoration: none;
-}
-
-.breadcrumb a:hover {
-  color: var(--gold);
-}
-
-.banner__caption {
-  margin-top: 1rem;
-
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
 .banner h1 {
-  margin-top: 0.5rem;
   font-size: clamp(1.75rem, 6vw, 2.75rem);
 }
 

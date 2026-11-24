@@ -16,11 +16,7 @@ export default function HuntCrewPage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Salle d'équipe" }]}
-        caption={result.status === "ready" ? result.hunt.label : "Chasse en équipe"}
-        title="Salle d'équipe"
-      >
+      <PageBanner title="Salle d'équipe">
         <p>Cette chasse se joue en équipe. Retrouve ici ton équipe et ses membres avant de partir.</p>
       </PageBanner>
 

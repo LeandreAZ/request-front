@@ -9,7 +9,7 @@ export default function ProfilePage() {
 
   return (
     <>
-      <PageBanner breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Mon profil" }]} caption="Compte" title="Mon profil" />
+      <PageBanner title="Mon profil" />
 
       <section className="page profile">
         {user === null ? (

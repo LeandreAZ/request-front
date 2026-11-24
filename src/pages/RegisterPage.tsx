@@ -159,7 +159,7 @@ export default function RegisterPage() {
 
   return (
     <>
-      <PageBanner breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Créer un compte" }]} caption="Compte" title="Créer un compte" />
+      <PageBanner title="Créer un compte" />
       <section className="page auth-page">
         <form className="auth-form" onSubmit={handleSubmitEvent}>
           {errors.form !== null && (

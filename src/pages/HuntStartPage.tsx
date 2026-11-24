@@ -46,11 +46,7 @@ export default function HuntStartPage() {
 
   return (
     <>
-      <PageBanner
-        breadcrumb={[{ label: "Accueil", to: "/" }, { label: "Liste des chasses", to: "/hunts" }, { label: "Lancer la chasse" }]}
-        caption="Avant de partir"
-        title="Prêt à lancer la chasse ?"
-      >
+      <PageBanner title="Prêt à lancer la chasse ?">
         <p>Vérifie la chasse choisie, active ta localisation, puis lance-toi.</p>
       </PageBanner>
 

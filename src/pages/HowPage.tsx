@@ -3,7 +3,7 @@ import PageBanner from "../components/PageBanner";
 export default function HowPage() {
   return (
     <main className="main">
-      <PageBanner title="Comment ça marche ?" breadcrumb={[]} />
+      <PageBanner title="Comment ça marche ?" />
 
       <section className="page-container">
         <div className="how-steps">
