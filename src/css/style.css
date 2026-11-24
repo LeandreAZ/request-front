@@ -1363,84 +1363,78 @@ h6,
   }
 }
 
-/* --- How It Works Steps --- */
-.how-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
+/* FAQ */
 
-  max-width: 56rem;
-  margin: 2rem auto 0;
+.faq {
+  max-width: 48rem;
 }
 
-.how-step {
+.faq__theme + .faq__theme {
+  margin-top: 2rem;
+}
+
+.faq__theme-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+.faq__item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.faq__item + .faq__item {
+  margin-top: 0.5rem;
+}
+
+.faq__question {
+  cursor: pointer;
+
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   align-items: center;
+  justify-content: space-between;
 
-  padding: 0 1.5rem;
+  padding: 0.9rem 1rem;
 
-  text-align: center;
+  font-weight: 800;
+  list-style: none;
 }
 
-.how-step__number {
-  display: flex;
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "+";
+
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
 
   font-family: var(--font-title);
-  font-size: 2rem;
-  color: var(--bg);
-
-  background: var(--gold);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  font-size: 1.25rem;
+  color: var(--gold);
 }
 
-.how-step:nth-child(even) .how-step__number {
-  color: var(--text);
-  background: var(--wine);
+.faq__item[open] .faq__question::after {
+  content: "−";
 }
 
-.how-step__title {
-  margin: 0 0 0.75rem;
-  font-size: 1.75rem;
-  color: var(--text);
+.faq__question:hover {
+  color: var(--gold);
 }
 
-.how-step__description {
+.faq__answer {
   margin: 0;
-  font-size: 1.05rem;
+  padding: 0 1rem 1rem;
   color: var(--muted);
 }
 
-.how-steps__cta {
+.faq__cta {
   display: flex;
   justify-content: center;
-  margin-top: 4rem;
-}
-
-/* Disposition en zigzag sur grand écran */
-@media (width >= 48rem) {
-  .how-step {
-    flex-direction: row;
-    gap: 3.5rem;
-    align-items: flex-start;
-
-    padding: 0;
-
-    text-align: left;
-  }
-
-  .how-step:nth-child(even) {
-    flex-direction: row-reverse;
-    text-align: right;
-  }
+  margin-top: 3rem;
 }
 
 /* Hunt ranking */
