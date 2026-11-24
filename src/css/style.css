@@ -503,7 +503,8 @@ h6,
   background: var(--surface);
 }
 
-.pill[aria-pressed="true"] {
+.pill[aria-pressed="true"],
+.pill[aria-selected="true"] {
   border-color: var(--gold);
   color: var(--bg);
   background: var(--gold);
@@ -1561,6 +1562,13 @@ h6,
 
 .ranking__back {
   margin-top: 2rem;
+}
+
+.ranking__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
 @media (width >= 40rem) {
