@@ -1724,6 +1724,17 @@ h6,
   font-weight: 800;
 }
 
+.profile-hunt__crew {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.profile-hunt__crew a {
+  font-weight: 800;
+  color: var(--gold);
+}
+
 .profile-hunt__status--finished {
   color: var(--success);
 }
