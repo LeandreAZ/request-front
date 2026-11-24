@@ -14,7 +14,7 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   payload: TokenPayload | null;
   user: CurrentUser | null;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string, remember: boolean) => Promise<void>;
   logout: () => void;
   updateUser: (user: CurrentUser) => void;
   authenticatedFetch: (path: string, init?: RequestInit) => Promise<Response>;

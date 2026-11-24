@@ -19,6 +19,7 @@ export default function LoginPage() {
   const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -29,7 +30,7 @@ export default function LoginPage() {
 
     // On success the guest-only route sends the player to the requested page.
     try {
-      await login(email, password);
+      await login(email, password, remember);
     } catch (caught) {
       setError(loginErrorMessage(caught));
       setIsLoading(false);
@@ -77,6 +78,17 @@ export default function LoginPage() {
           />
 
           <PasswordField autoComplete="current-password" id="password" label="Mot de passe" onChange={setPassword} value={password} />
+
+          <label className="auth-form__remember">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(event) => {
+                setRemember(event.target.checked);
+              }}
+            />
+            Se souvenir de moi
+          </label>
 
           <button type="submit" disabled={isLoading}>
             {isLoading ? "Connexion…" : "Se connecter"}

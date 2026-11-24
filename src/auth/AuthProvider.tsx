@@ -1,88 +1,77 @@
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AuthContext, type CurrentUser, InvalidCredentialsError } from "./AuthContext";
+import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
+import { AuthContext, InvalidCredentialsError } from "./AuthContext";
 import { decodeToken, isExpired, type TokenPayload } from "./decodeToken";
+import { invalidateRefreshToken, type TokensResponse, toSession } from "./sessionApi";
+import { clearSession, readSession, saveSession, type Session } from "./tokenStorage";
+import { useCurrentUser } from "./useCurrentUser";
+import { useRenewingFetch } from "./useRenewingFetch";
 
-const STORAGE_KEY = "request_token";
 const API_URL = import.meta.env.VITE_API_URL;
 
-function readStoredToken(): string | null {
-  const token = localStorage.getItem(STORAGE_KEY);
-  if (token === null) return null;
-  const payload = decodeToken(token);
-  if (payload === null || isExpired(payload)) {
-    localStorage.removeItem(STORAGE_KEY);
+// An expired JWT is kept when it can be renewed: the first request renews it instead of logging out.
+function readStoredSession(): Session | null {
+  const session = readSession();
+  if (session === null) {
     return null;
   }
-  return token;
+
+  const payload = decodeToken(session.token);
+  const canBeRenewed = session.refreshToken !== null;
+  if (payload === null || (isExpired(payload) && !canBeRenewed)) {
+    clearSession();
+    return null;
+  }
+
+  return session;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [initialToken] = useState(readStoredToken);
-  const tokenRef = useRef<string | null>(initialToken);
-  const [payload, setPayload] = useState<TokenPayload | null>(initialToken ? decodeToken(initialToken) : null);
-  const [user, setUser] = useState<CurrentUser | null>(null);
+  const [initialSession] = useState(readStoredSession);
+  const sessionRef = useRef<Session | null>(initialSession);
+  const [payload, setPayload] = useState<TokenPayload | null>(initialSession ? decodeToken(initialSession.token) : null);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const response = await fetch(`${API_URL}/api/login`, {
-      body: JSON.stringify({ email, password }),
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
-    });
-    if (response.status === 401) {
-      throw new InvalidCredentialsError("Identifiants invalides");
-    }
-    if (!response.ok) {
-      throw new Error(`Erreur serveur (${String(response.status)})`);
-    }
-    const { token } = (await response.json()) as { token: string };
-    tokenRef.current = token;
-    localStorage.setItem(STORAGE_KEY, token);
-    setPayload(decodeToken(token));
+  const startSession = useCallback((session: Session) => {
+    sessionRef.current = session;
+    saveSession(session);
+    setPayload(decodeToken(session.token));
   }, []);
 
   const logout = useCallback(() => {
-    tokenRef.current = null;
-    localStorage.removeItem(STORAGE_KEY);
+    const refreshToken = sessionRef.current?.refreshToken ?? null;
+    if (refreshToken !== null) {
+      invalidateRefreshToken(refreshToken);
+    }
+
+    sessionRef.current = null;
+    clearSession();
     setPayload(null);
-    setUser(null);
   }, []);
 
-  const authenticatedFetch = useCallback(
-    async (path: string, init: RequestInit = {}) => {
-      if (tokenRef.current === null) {
-        return new Response(null, { status: 401 });
-      }
-      const headers = new Headers(init.headers);
-      headers.set("Authorization", `Bearer ${tokenRef.current}`);
-      const response = await fetch(`${API_URL}${path}`, { ...init, headers });
+  const login = useCallback(
+    async (email: string, password: string, remember: boolean) => {
+      const response = await fetch(`${API_URL}/api/login`, {
+        body: JSON.stringify({ email, password }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
       if (response.status === 401) {
-        logout();
+        throw new InvalidCredentialsError("Identifiants invalides");
       }
-      return response;
+      if (!response.ok) {
+        throw new Error(`Erreur serveur (${String(response.status)})`);
+      }
+
+      startSession(toSession((await response.json()) as TokensResponse, remember));
     },
-    [logout],
+    [startSession],
   );
 
-  useEffect(() => {
-    let isCurrent = true;
-    if (payload !== null) {
-      authenticatedFetch("/api/me")
-        .then(async (response) => (response.ok ? ((await response.json()) as CurrentUser) : null))
-        .then((me) => {
-          if (isCurrent) setUser(me);
-        })
-        .catch(() => {
-          if (isCurrent) setUser(null);
-        });
-    }
-    return () => {
-      isCurrent = false;
-    };
-  }, [payload, authenticatedFetch]);
+  const authenticatedFetch = useRenewingFetch({ logout, sessionRef, startSession });
+  const [user, setUser] = useCurrentUser(payload, authenticatedFetch);
 
   const value = useMemo(
     () => ({ authenticatedFetch, isAuthenticated: payload !== null, login, logout, payload, updateUser: setUser, user }),
-    [payload, user, login, logout, authenticatedFetch],
+    [payload, user, login, logout, authenticatedFetch, setUser],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
