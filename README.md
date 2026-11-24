@@ -87,6 +87,12 @@ The application is available at http://localhost:5173.
 
 The front-end needs the API from the [back-end repository](https://example.invalid) running at the address set in `VITE_API_URL` (`.env`, by default https://127.0.0.1:8000). Follow its README to start it, then open https://127.0.0.1:8000 once in the browser to accept the local certificate.
 
+## Run with Docker
+
+The whole project, back and front, can run with Docker only. The compose file is in the back repository: clone both repositories in the same folder, then follow the "Run with Docker" section of the back README.
+
+The front is then built and served on port 8080 of the machine, for example http://localhost:8080. Its Apache forwards `/api` and `/uploads` to the back container, so the same image works on any machine or server without setting an address. The code is copied into the image, so a change is only visible after a new `docker compose up --build`.
+
 ## Commands
 
 ### You can use these different commands to maintain consistent code quality across the project.
