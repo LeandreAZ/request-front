@@ -1,15 +1,18 @@
 import { faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import type { ReactNode } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
+import CrewResult from "../components/CrewResult";
 import PageBanner from "../components/PageBanner";
 import RiddleResultsTable from "../components/RiddleResultsTable";
+import { isTeamHunt } from "../hunts/hunt";
 import { isSamePlayer } from "../hunts/ranking";
 import { useHunt } from "../hunts/useHunt";
 import { type PlayerResult, useHuntResult } from "../hunts/useHuntResult";
 import { formatPlayTime } from "../profile/profile";
 
-function HuntSummary({ label, player, rank }: { label: string; player: PlayerResult; rank: number | null }) {
+function HuntSummary({ children, label, player, rank }: { children?: ReactNode; label: string; player: PlayerResult; rank: number | null }) {
   return (
     <article className="hunt-end__summary">
       <FontAwesomeIcon icon={faTrophy} className="hunt-end__trophy" />
@@ -30,6 +33,7 @@ function HuntSummary({ label, player, rank }: { label: string; player: PlayerRes
           <dd>{rank === null ? "–" : `#${String(rank)}`}</dd>
         </div>
       </dl>
+      {children}
     </article>
   );
 }
@@ -77,7 +81,9 @@ export default function HuntEndPage() {
         {result.status === "not-found" && <p className="ranking__message">Tu ne participes pas à cette chasse.</p>}
         {result.status === "ready" && (
           <>
-            <HuntSummary label={hunt?.label ?? `Chasse n°${huntId}`} player={result.player} rank={rank} />
+            <HuntSummary label={hunt?.label ?? `Chasse n°${huntId}`} player={result.player} rank={rank}>
+              {hunt !== null && isTeamHunt(hunt) && <CrewResult huntId={huntId} />}
+            </HuntSummary>
             <RiddleResultsTable results={result.riddles} />
           </>
         )}
