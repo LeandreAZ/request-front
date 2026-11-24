@@ -1,3 +1,5 @@
+import { faUsers } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 import { formatPlayTime, type Participation, statusLabel } from "../profile/profile";
 import { useMyParticipations } from "../profile/useMyParticipations";
@@ -10,6 +12,15 @@ function HuntRow({ participation }: { participation: Participation }) {
       <div>
         <p className="profile-hunt__title">{participation.hunt.label}</p>
         <span className={`profile-hunt__status profile-hunt__status--${participation.participationStatus}`}>{statusLabel(participation)}</span>
+        {participation.crewLabel ? (
+          <p className="profile-hunt__crew">
+            <FontAwesomeIcon icon={faUsers} /> Équipe{" "}
+            <Link to={`/hunts/${String(participation.hunt.id)}/crew`}>
+              {participation.crewLabel}
+              <span className="visually-hidden"> : ouvrir la salle d'équipe</span>
+            </Link>
+          </p>
+        ) : null}
       </div>
       <dl className="profile-hunt__stats">
         <dt className="visually-hidden">Temps</dt>
