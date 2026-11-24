@@ -10,8 +10,9 @@ RUN npm ci --no-audit --no-fund
 
 COPY . .
 
-# vite écrit l'adresse de l'api dans le build, donc faut la donner ici et pas au lancement
-ARG VITE_API_URL=http://localhost:8000
+# vide par défaut : le front appelle /api sur sa propre adresse et apache relaie au back
+# (voir docker/apache.conf), donc rien a changer selon la machine
+ARG VITE_API_URL=""
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
