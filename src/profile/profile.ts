@@ -7,6 +7,8 @@ export interface PlayedHunt {
 }
 
 export interface Participation {
+  crewId?: number | null;
+  crewLabel?: string | null;
   currentRiddle: number;
   currentTime: number;
   hunt: PlayedHunt;

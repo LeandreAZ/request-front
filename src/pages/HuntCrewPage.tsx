@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import CrewRoom from "../components/CrewRoom";
 import PageBanner from "../components/PageBanner";
+import TopCrews from "../components/TopCrews";
 import { isTeamHunt } from "../hunts/hunt";
 import { useHunt } from "../hunts/useHunt";
 
@@ -38,7 +39,12 @@ export default function HuntCrewPage() {
           </div>
         )}
         {result.status === "not-found" && <p className="hunts__message">Cette chasse n'existe pas.</p>}
-        {result.status === "ready" && <CrewRoom hunt={result.hunt} />}
+        {result.status === "ready" && (
+          <>
+            <CrewRoom hunt={result.hunt} />
+            <TopCrews huntId={huntId} />
+          </>
+        )}
         <Link to="/hunts" className="button">
           Retour aux chasses
         </Link>

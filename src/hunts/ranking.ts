@@ -38,11 +38,17 @@ export function playerInitials(player: RankingPlayer): string {
   return `${player.firstName.charAt(0)}${player.lastName.charAt(0)}`.toUpperCase();
 }
 
-export function isPodium(entry: RankingEntry): boolean {
+export function isPodium(entry: { rank: number }): boolean {
   return entry.rank <= PODIUM_SIZE;
 }
 
-// The API sends no player id, so the current player is recognised by name.
+export function rankingRowClassName(entry: { rank: number }, isMe: boolean): string {
+  const classes = ["ranking__row"];
+  if (isPodium(entry)) classes.push(`ranking__row--podium ranking__row--rank-${String(entry.rank)}`);
+  if (isMe) classes.push("ranking__row--me");
+  return classes.join(" ");
+}
+
 export function isSamePlayer(player: RankingPlayer, user: { firstName: string; lastName: string } | null): boolean {
   return user !== null && player.firstName === user.firstName && player.lastName === user.lastName;
 }
