@@ -1,12 +1,5 @@
 import { useAuth } from "../auth/useAuth";
-import { formatTime, isPodium, isSamePlayer, playerInitials, type RankingEntry } from "../hunts/ranking";
-
-function rowClassName(entry: RankingEntry, isMe: boolean): string {
-  const classes = ["ranking__row"];
-  if (isPodium(entry)) classes.push(`ranking__row--podium ranking__row--rank-${String(entry.rank)}`);
-  if (isMe) classes.push("ranking__row--me");
-  return classes.join(" ");
-}
+import { formatTime, isSamePlayer, playerInitials, type RankingEntry, rankingRowClassName } from "../hunts/ranking";
 
 export default function RankingTable({ entries }: { entries: RankingEntry[] }) {
   const { user } = useAuth();
@@ -30,7 +23,7 @@ export default function RankingTable({ entries }: { entries: RankingEntry[] }) {
         {entries.map((entry, index) => {
           const isMe = isSamePlayer(entry.player, user);
           return (
-            <tr key={`${String(index)}-${entry.player.firstName}-${entry.player.lastName}`} className={rowClassName(entry, isMe)} aria-current={isMe}>
+            <tr key={`${String(index)}-${entry.player.firstName}-${entry.player.lastName}`} className={rankingRowClassName(entry, isMe)} aria-current={isMe}>
               <td className="ranking__rank">{entry.rank}</td>
               <td>
                 <span className="ranking__player">
