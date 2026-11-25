@@ -91,7 +91,9 @@ The front-end needs the API from the [back-end repository](https://example.inval
 
 The whole project, back and front, can run with Docker only. The compose file is in the back repository: clone both repositories in the same folder, then follow the "Run with Docker" section of the back README.
 
-The front is then built and served on port 8080 of the machine, for example http://localhost:8080. Its Apache forwards `/api` and `/uploads` to the back container, so the same image works on any machine or server without setting an address. The code is copied into the image, so a change is only visible after a new `docker compose up --build`.
+The front is then built and served on port 8080 of the machine, for example http://localhost:8080. Its Apache forwards `/api` and `/uploads` to the back container, so the same image works on any machine or server without setting an address. The code is copied into the image, so a change is only visible after a new `docker compose --profile full up --build` in the back.
+
+On an IUT computer (not a VM), this full launch usually fails because some of its ports are already taken by other processes (see the back README). On these computers, run the front with `npm run dev` instead.
 
 ## Commands
 
