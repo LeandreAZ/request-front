@@ -1,3 +1,5 @@
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -46,6 +48,7 @@ export default function Dropdown({ align = "start", children, label, toggleClass
         }}
       >
         {label}
+        <FontAwesomeIcon icon={faChevronDown} className="dropdown__arrow" />
       </button>
       {isOpen && (
         <ul id={menuId} className={align === "end" ? "dropdown__menu dropdown__menu--end" : "dropdown__menu"}>

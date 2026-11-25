@@ -148,21 +148,7 @@ h6,
   position: relative;
 }
 
-.dropdown__toggle {
-  cursor: pointer;
-
-  padding: 0;
-  border: 0;
-
-  font: inherit;
-  font-size: 0.95rem;
-  color: var(--text);
-
-  background: transparent;
-}
-
-.dropdown__toggle::after {
-  content: " ▾";
+.dropdown__arrow {
   font-size: 0.75rem;
 }
 
@@ -1407,18 +1393,18 @@ h6,
   display: none;
 }
 
-.faq__question::after {
-  content: "+";
-
+.faq__icon {
   flex-shrink: 0;
-
-  font-family: var(--font-title);
-  font-size: 1.25rem;
   color: var(--gold);
 }
 
-.faq__item[open] .faq__question::after {
-  content: "−";
+.faq__item .faq__icon--open,
+.faq__item[open] .faq__icon--closed {
+  display: none;
+}
+
+.faq__item[open] .faq__icon--open {
+  display: inline-block;
 }
 
 .faq__question:hover {

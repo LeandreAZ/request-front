@@ -1,3 +1,5 @@
+import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { PLAYER_FAQ } from "../faq/playerFaq";
@@ -16,7 +18,11 @@ export default function HowPage() {
             <h2 className="faq__theme-title">{theme.title}</h2>
             {theme.entries.map((entry) => (
               <details key={entry.question} className="faq__item">
-                <summary className="faq__question">{entry.question}</summary>
+                <summary className="faq__question">
+                  {entry.question}
+                  <FontAwesomeIcon icon={faPlus} className="faq__icon faq__icon--closed" />
+                  <FontAwesomeIcon icon={faMinus} className="faq__icon faq__icon--open" />
+                </summary>
                 <p className="faq__answer">{entry.answer}</p>
               </details>
             ))}
