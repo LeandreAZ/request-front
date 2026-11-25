@@ -1,20 +1,20 @@
-import { faArrowRight, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 
 const STEPS = [
   {
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+    description: "Crée ton compte en quelques secondes, puis choisis une chasse ouverte et lance-toi, en solo ou avec ton équipe.",
     number: "01",
     title: "Inscris-toi",
   },
   {
-    description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea.",
+    description: "Tape une réponse, choisis la bonne proposition, scanne un QR code ou rends-toi sur place : chaque énigme a sa façon de se résoudre.",
     number: "02",
     title: "Résous les énigmes",
   },
   {
-    description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    description: "Ton score, c'est ton temps total plus tes malus. Va vite, évite les mauvaises réponses et vise la première place.",
     number: "03",
     title: "Grimpe au classement",
   },
@@ -28,7 +28,8 @@ export default function HomePage() {
           <div className="home-hero__content">
             <h1 className="home-hero__title">Explore ton campus, traque l'énigme, décroche le trésor.</h1>
             <p className="home-hero__subtitle">
-              Ce texte présentera brièvement le principe de Re'Quest et invitera l'étudiant à rejoindre une chasse au trésor.
+              Re'Quest, c'est la chasse au trésor du département informatique de l'IUT de Reims. Résous les énigmes cachées sur le campus, seul ou en équipe, et
+              décroche la première place du classement.
             </p>
 
             <div className="home-hero__actions">
@@ -39,48 +40,6 @@ export default function HomePage() {
                 Voir les chasses <FontAwesomeIcon icon={faArrowRight} />
               </Link>
             </div>
-
-            <div className="home-hero__stats">
-              <div className="home-stat">
-                <div className="home-stat__circle">27</div>
-                <span className="home-stat__label">chasses actives</span>
-              </div>
-              <div className="home-stat__divider" aria-hidden="true" />
-              <div className="home-stat">
-                <div className="home-stat__circle">1340</div>
-                <span className="home-stat__label">étudiants inscrits</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="home-hero__visual" aria-hidden="true">
-            <div className="riddle-preview">
-              <div className="riddle-preview__timer">
-                <span className="riddle-preview__timer-dot" /> 07:42
-              </div>
-
-              <div className="riddle-preview__header">
-                <div className="riddle-preview__icon" />
-                <div>
-                  <span className="riddle-preview__badge">ÉNIGME 4 / 9</span>
-                  <h2 className="riddle-preview__title">Consectetur Adipiscing</h2>
-                </div>
-              </div>
-
-              <div className="riddle-preview__grid">
-                <span className="riddle-preview__target" />
-              </div>
-
-              <p className="riddle-preview__quote">« Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod ? »</p>
-
-              <div className="riddle-preview__progress">
-                <div className="riddle-preview__progress-bar" />
-              </div>
-
-              <div className="riddle-preview__reward">
-                <FontAwesomeIcon icon={faTrophy} /> +250 pts
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -88,7 +47,9 @@ export default function HomePage() {
       <section className="home-steps">
         <div className="home-steps__header">
           <h2 className="home-steps__title">Trois étapes, un seul objectif : le sommet du classement</h2>
-          <p className="home-steps__subtitle">Ce texte décrira le déroulement d'une chasse au trésor en trois étapes.</p>
+          <p className="home-steps__subtitle">
+            Une chasse, c'est une suite d'énigmes à résoudre dans l'ordre, avec un chronomètre qui ne tourne que pendant que tu cherches.
+          </p>
         </div>
 
         <ol className="home-steps__grid">

@@ -46,8 +46,7 @@ h6,
 .home-hero__title,
 .home-steps__title,
 .home-step-card__title,
-.home-step-card__number,
-.riddle-preview__title {
+.home-step-card__number {
   font-family: var(--font-title);
   font-weight: 400;
   line-height: 1.15;
@@ -995,11 +994,6 @@ h6,
 }
 
 .home-hero__container {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
-  align-items: center;
-
   max-width: var(--content-width);
   margin: 0 auto;
 }
@@ -1021,7 +1015,6 @@ h6,
   display: flex;
   gap: 1.5rem;
   align-items: center;
-  margin-bottom: 3rem;
 }
 
 .home-hero__btn-primary {
@@ -1042,193 +1035,6 @@ h6,
 
 .home-hero__btn-secondary:hover {
   color: var(--gold);
-}
-
-/* Home Stats */
-.home-hero__stats {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.home-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.home-stat__circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 60px;
-  height: 60px;
-  border: 1.5px solid var(--gold);
-  border-radius: 50%;
-
-  font-size: 1.15rem;
-  font-weight: 800;
-
-  background-color: rgba(212, 174, 82, 0.08); /* --gold alpha */
-}
-
-.home-stat__label {
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.home-stat__divider {
-  width: 110px;
-  margin-bottom: 1.4rem;
-  border-top: 1px dashed var(--border);
-}
-
-/* Hero Visual (Preview Card) */
-.home-hero__visual {
-  display: flex;
-  justify-content: center;
-}
-
-.riddle-preview {
-  position: relative;
-
-  width: 100%;
-  max-width: 390px;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-
-  background: var(--surface);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-}
-
-.riddle-preview__timer {
-  position: absolute;
-  top: -14px;
-  right: 18px;
-
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-
-  font-size: 0.75rem;
-  font-weight: 800;
-
-  background: var(--surface-raised);
-}
-
-.riddle-preview__timer-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.riddle-preview__header {
-  display: flex;
-  gap: 0.85rem;
-  align-items: center;
-  margin-bottom: 1.25rem;
-}
-
-.riddle-preview__icon {
-  flex-shrink: 0;
-
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-
-  background: var(--gold);
-}
-
-.riddle-preview__badge {
-  display: inline-block;
-
-  margin-bottom: 0.25rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-
-  font-size: 0.65rem;
-  font-weight: 800;
-  color: var(--error);
-
-  background: rgba(240, 138, 138, 0.12); /* --error alpha */
-}
-
-.riddle-preview__title {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.riddle-preview__grid {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  height: 150px;
-  margin-bottom: 1.1rem;
-  border-radius: 8px;
-
-  background: var(--bg);
-  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.riddle-preview__target {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-
-  background: var(--wine);
-  box-shadow: 0 0 0 8px rgba(122, 47, 66, 0.3); /* --wine alpha */
-}
-
-.riddle-preview__quote {
-  margin: 0 0 0.9rem;
-  font-size: 0.78rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-.riddle-preview__progress {
-  overflow: hidden;
-
-  height: 6px;
-  margin-bottom: 0.5rem;
-  border-radius: 999px;
-
-  background: var(--bg);
-}
-
-.riddle-preview__progress-bar {
-  width: 66%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold), var(--error));
-}
-
-.riddle-preview__reward {
-  position: absolute;
-  bottom: -16px;
-  left: 18px;
-
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--gold);
-
-  background: var(--surface);
 }
 
 /* Steps Section */
@@ -1289,10 +1095,6 @@ h6,
 }
 
 @media (max-width: 64rem) {
-  .home-hero__container {
-    grid-template-columns: 1fr;
-  }
-
   .home-steps__grid {
     grid-template-columns: 1fr;
   }
