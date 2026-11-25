@@ -1,3 +1,5 @@
+import { faArrowRight, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 
 const STEPS = [
@@ -34,7 +36,7 @@ export default function HomePage() {
                 Rejoindre une chasse
               </Link>
               <Link to="/hunts" className="home-hero__btn-secondary">
-                Voir les chasses <span aria-hidden="true">→</span>
+                Voir les chasses <FontAwesomeIcon icon={faArrowRight} />
               </Link>
             </div>
 
@@ -75,7 +77,9 @@ export default function HomePage() {
                 <div className="riddle-preview__progress-bar" />
               </div>
 
-              <div className="riddle-preview__reward">🏆 +250 pts</div>
+              <div className="riddle-preview__reward">
+                <FontAwesomeIcon icon={faTrophy} /> +250 pts
+              </div>
             </div>
           </div>
         </div>
