@@ -28,7 +28,7 @@ export default function HomePage() {
           <div className="home-hero__content">
             <h1 className="home-hero__title">Explore ton campus, traque l'énigme, décroche le trésor.</h1>
             <p className="home-hero__subtitle">
-              Re'Quest, c'est la chasse au trésor du département informatique de l'IUT de Reims. Résous les énigmes cachées sur le campus, seul ou en équipe, et
+              Re'Quest, c'est la chasse au trésor imaginée pour un projet étudiant. Résous les énigmes cachées sur le campus, seul ou en équipe, et
               décroche la première place du classement.
             </p>
 

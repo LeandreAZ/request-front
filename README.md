@@ -1,6 +1,7 @@
 # SAÉ 5.REAL.01-Front - Advanced Development
 
-Player application of Re'Quest, a treasure hunt application for the computer science department of the IUT of Reims. This React application, designed phone first, lets players take part in the hunts. It talks to the API of the [back-end repository](https://example.invalid), which holds every game rule (score, timer, penalties, crews). Designers and administrators work in the back-end, not here.
+Dépôt complémentaire : [request-back](https://github.com/LeandreAZ/request-back).
+
 
 ## Features
 
@@ -72,8 +73,7 @@ The API already provides a crew leaderboard, but no page shows it yet.
 ## Installation
 
 ```bash
-git clone https://example.invalid
-cd sae5-01-front
+cd request-front
 npm install
 ```
 
@@ -85,7 +85,6 @@ npm run dev
 
 The application is available at http://localhost:5173.
 
-The front-end needs the API from the [back-end repository](https://example.invalid) running at the address set in `VITE_API_URL` (`.env`, by default https://127.0.0.1:8000). Follow its README to start it, then open https://127.0.0.1:8000 once in the browser to accept the local certificate.
 
 ## Run with Docker
 
@@ -93,7 +92,6 @@ The whole project, back and front, can run with Docker only. The compose file is
 
 The front is then built and served on port 8080 of the machine, for example http://localhost:8080. Its Apache forwards `/api` and `/uploads` to the back container, so the same image works on any machine or server without setting an address. The code is copied into the image, so a change is only visible after a new `docker compose --profile full up --build` in the back.
 
-On an IUT computer (not a VM), this full launch usually fails because some of its ports are already taken by other processes (see the back README). On these computers, run the front with `npm run dev` instead.
 
 ## Commands
 
@@ -153,4 +151,3 @@ To check the whole project by hand:
 npm run lint
 npm run format:check
 ```
-
